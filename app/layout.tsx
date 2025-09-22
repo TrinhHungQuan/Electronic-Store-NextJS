@@ -1,6 +1,10 @@
+import "@radix-ui/themes/styles.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Container, Theme } from "@radix-ui/themes";
+import NavBar from "./NavBar";
+import Footer from "./Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +29,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        {children}
+        <Theme accentColor="blue" radius="full">
+          <NavBar />
+          <main>
+            <Container>{children}</Container>
+          </main>
+          <Footer />
+        </Theme>
       </body>
     </html>
   );
