@@ -13,7 +13,7 @@ const NavBar = () => {
   return (
     <nav className="border-b border-zinc-400 mb-5 px-5 py-3">
       <Container>
-        <Flex justify="between" className="items-center">
+        <Flex justify="between" className="items-center" gap="3">
           <Flex className="items-center gap-10">
             <Link href="/">
               <Image src="/Logo.png" alt="HQ Logo" height={45} width={45} />
