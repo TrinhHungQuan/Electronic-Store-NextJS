@@ -11,6 +11,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import CategoriesSelect from "../../_components/CategoriesSelect";
+import Spinner from "@/app/components/Spinner";
 
 type ProductForm = z.infer<typeof createProductSchema>;
 
@@ -26,6 +27,7 @@ const NewProductPage = () => {
     resolver: zodResolver(createProductSchema),
   });
   const [error, setError] = useState("");
+  const [isSubmitting, setSubmitting] = useState(false);
   return (
     <div className="max-w-xl space-y-3">
       <p className="text-xl font-bold">Thêm Sản Phẩm Mới</p>
@@ -40,9 +42,11 @@ const NewProductPage = () => {
         className="space-y-3"
         onSubmit={handleSubmit(async (data) => {
           try {
+            setSubmitting(true);
             await axios.post("/api/products", data);
             router.push("/products/admin");
           } catch (error) {
+            setSubmitting(false);
             setError("An unexpected error occurred.");
             console.error(error);
           }
@@ -96,7 +100,9 @@ const NewProductPage = () => {
           </div>
         )}
 
-        <Button>Thêm Sản Phẩm</Button>
+        <Button disabled={isSubmitting}>
+          Thêm Sản Phẩm {isSubmitting && <Spinner />}
+        </Button>
       </form>
     </div>
   );

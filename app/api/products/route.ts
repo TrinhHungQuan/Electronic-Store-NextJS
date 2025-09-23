@@ -1,20 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { z } from "zod";
 import { prisma } from "@/prisma/client";
 import { createProductSchema } from "../../validationSchema";
-
-export const CategoryEnum = z.enum([
-  "REFRIGERATOR",
-  "TV",
-  "WASHING_MACHINE",
-  "ELECTRONIC",
-  "RICE_COOKER",
-  "GAS_STOVE",
-  "BIKE",
-  "ELECTRIC_BIKE",
-  "WATER_FILTER",
-  "OTHER",
-]);
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
