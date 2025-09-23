@@ -1,10 +1,13 @@
 import { Button } from "@radix-ui/themes";
+import Link from "next/link";
 import React from "react";
 
 const ProductAdminPage = () => {
   return (
     <div>
-      <Button>New Product</Button>
+      <Button>
+        <Link href="/products/admin/new">New Product</Link>
+      </Button>
     </div>
   );
 };

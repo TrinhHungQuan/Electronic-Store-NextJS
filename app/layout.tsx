@@ -31,7 +31,7 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <Theme accentColor="blue" radius="full">
           <NavBar />
-          <main>
+          <main className="p-5">
             <Container>{children}</Container>
           </main>
           <Footer />
