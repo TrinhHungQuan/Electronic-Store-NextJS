@@ -10,13 +10,26 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum Category {
+  REFRIGERATOR
+  TV
+  WASHING_MACHINE
+  ELECTRONIC
+  RICE_COOKER
+  GAS_STOVE
+  BIKE
+  ELECTRIC_BIKE
+  WATER_FILTER
+  OTHER
+}
+
 model Product {
   id          Int      @id @default(autoincrement())
   name        String   @db.VarChar(255)
   description String   @db.Text
   price       Float
   stock       Int      @default(0)
-  category    String   @db.VarChar(255)
+  category    Category
   imageUrl    String   @db.VarChar(500)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
