@@ -18,13 +18,22 @@ const CategoryEnum = z.enum([
 const createProductSchema = z.object({
   name: z.string().min(1, "Name is required").max(255, "Name too long"),
   description: z.string().min(1, "Description is required"),
-  price: z.number().positive("Price must be greater than 0"),
-  stock: z.preprocess(
-    (val) => (val === "" || val === null || val === undefined ? 0 : val),
-    z.number().int().min(0, "Stock must be 0 or more").default(0)
+  price: z.preprocess(
+    (val) => Number(val),
+    z.number().positive("Price must be greater than 0")
   ),
+  stock: z
+    .preprocess(
+      (val) =>
+        val === "" || val === null || val === undefined ? 0 : Number(val),
+      z.number().int().min(0, "Stock must be 0 or more")
+    )
+    .optional(),
   category: CategoryEnum,
-  imageUrl: z.string().url("Invalid image URL"),
+  imageUrl: z.preprocess(
+    (val) => (val === "" ? undefined : val),
+    z.string().url("Invalid image URL").optional()
+  ),
 });
 
 export async function POST(request: NextRequest) {
@@ -41,7 +50,7 @@ export async function POST(request: NextRequest) {
       price: body.price,
       stock: body.stock,
       category: body.category,
-      imageUrl: body.imageUrl,
+      imageUrl: body.imageUrl ?? null,
     },
   });
 

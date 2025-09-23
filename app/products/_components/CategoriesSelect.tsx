@@ -26,7 +26,7 @@ const CategoriesSelect = ({ category, onChange }: Props) => {
   };
   return (
     <>
-      <Select.Root value={category ?? undefined} onValueChange={changeCategory}>
+      <Select.Root value={category ?? ""} onValueChange={changeCategory}>
         <Select.Trigger placeholder="Loại sản phẩm" className="w-full" />
         <Select.Content>
           <Select.Group>
