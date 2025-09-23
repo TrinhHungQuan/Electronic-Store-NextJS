@@ -1,15 +1,16 @@
 "use client";
 
-import { Button, Callout, Text, TextArea, TextField } from "@radix-ui/themes";
-import React, { useState } from "react";
-import CategoriesSelect from "../../_components/CategoriesSelect";
+import ErrorMessage from "@/app/components/ErrorMessage";
+import { createProductSchema } from "@/app/validationSchema";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { Category } from "@prisma/client";
-import { useForm, Controller } from "react-hook-form";
+import { Button, Callout, TextArea, TextField } from "@radix-ui/themes";
 import axios from "axios";
 import { useRouter } from "next/navigation";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { createProductSchema } from "@/app/validationSchema";
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
+import CategoriesSelect from "../../_components/CategoriesSelect";
 
 type ProductForm = z.infer<typeof createProductSchema>;
 
@@ -53,9 +54,7 @@ const NewProductPage = () => {
         ></TextField.Root>
         {errors.name && (
           <div className="rounded-md bg-red-50 px-2 py-1">
-            <Text color="red" size="2">
-              {errors.name.message}
-            </Text>
+            <ErrorMessage>{errors.name.message}</ErrorMessage>
           </div>
         )}
         <TextField.Root
@@ -67,9 +66,7 @@ const NewProductPage = () => {
         ></TextField.Root>
         {errors.price && (
           <div className="rounded-md bg-red-50 px-2 py-1">
-            <Text color="red" size="2">
-              {errors.price.message}
-            </Text>
+            <ErrorMessage>{errors.price.message}</ErrorMessage>
           </div>
         )}
 
@@ -87,9 +84,7 @@ const NewProductPage = () => {
           />
           {errors.category && (
             <div className="rounded-md bg-red-50 px-2 py-1 mt-3">
-              <Text color="red" size="2">
-                {errors.category.message}
-              </Text>
+              <ErrorMessage>{errors.category.message}</ErrorMessage>
             </div>
           )}
         </div>
@@ -97,9 +92,7 @@ const NewProductPage = () => {
         <TextArea placeholder="Mô tả" {...register("description")} />
         {errors.description && (
           <div className="rounded-md bg-red-50 px-2 py-1">
-            <Text color="red" size="2">
-              {errors.description.message}
-            </Text>
+            <ErrorMessage>{errors.description.message}</ErrorMessage>
           </div>
         )}
 
