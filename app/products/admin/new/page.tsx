@@ -49,106 +49,108 @@ const NewProductPage = () => {
   });
 
   return (
-    <div className="max-w-xl space-y-3">
-      <p className="text-xl font-bold">Thêm Sản Phẩm Mới</p>
+    <div className="flex items-center justify-center">
+      <div className="max-w-xl space-y-3 w-full">
+        <p className="text-xl font-bold">Thêm Sản Phẩm Mới</p>
 
-      {error && (
-        <Callout.Root color="red" className="mb-5">
-          <Callout.Text>{error}</Callout.Text>
-        </Callout.Root>
-      )}
-
-      <form className="space-y-3" onSubmit={onSubmit}>
-        <div className="space-y-3">
-          {publicId && (
-            <CldImage
-              src={publicId}
-              width={270}
-              height={180}
-              alt="A product photo"
-            />
-          )}
-          <CldUploadWidget
-            uploadPreset="asdcaxax"
-            options={{
-              sources: ["local"],
-              multiple: false,
-              maxFiles: 1,
-            }}
-            onSuccess={(result) => {
-              const info = result.info as CloudinaryResult;
-              setPublicId(info.public_id);
-              const imageUrl = `https://res.cloudinary.com/${cloudName}/image/upload/${info.public_id}`;
-              setValue("imageUrl", imageUrl);
-            }}
-          >
-            {({ open }) => (
-              <Button type="button" onClick={() => open()}>
-                Upload Image
-              </Button>
-            )}
-          </CldUploadWidget>
-        </div>
-        <input type="hidden" {...register("imageUrl")} />
-        {errors.imageUrl && (
-          <div className="rounded-md bg-red-50 px-2 py-1">
-            <ErrorMessage>{errors.imageUrl.message}</ErrorMessage>
-          </div>
+        {error && (
+          <Callout.Root color="red" className="mb-5">
+            <Callout.Text>{error}</Callout.Text>
+          </Callout.Root>
         )}
 
-        <TextField.Root
-          placeholder="Tên sản phẩm"
-          {...register("name")}
-        ></TextField.Root>
-        {errors.name && (
-          <div className="rounded-md bg-red-50 px-2 py-1">
-            <ErrorMessage>{errors.name.message}</ErrorMessage>
-          </div>
-        )}
-
-        <TextField.Root
-          placeholder="Giá"
-          {...register("price", {
-            required: "Price is required",
-            valueAsNumber: true,
-          })}
-        ></TextField.Root>
-        {errors.price && (
-          <div className="rounded-md bg-red-50 px-2 py-1">
-            <ErrorMessage>{errors.price.message}</ErrorMessage>
-          </div>
-        )}
-
-        <div className="space-y-3">
-          <Controller
-            name="category"
-            control={control}
-            rules={{ required: "Category is required" }}
-            render={({ field }) => (
-              <CategoriesSelect
-                category={(field.value as Category) ?? null}
-                onChange={(val) => setValue("category", val)}
+        <form className="space-y-3" onSubmit={onSubmit}>
+          <div className="space-y-3">
+            {publicId && (
+              <CldImage
+                src={publicId}
+                width={270}
+                height={180}
+                alt="A product photo"
               />
             )}
-          />
-          {errors.category && (
-            <div className="rounded-md bg-red-50 px-2 py-1 mt-3">
-              <ErrorMessage>{errors.category.message}</ErrorMessage>
+            <CldUploadWidget
+              uploadPreset="asdcaxax"
+              options={{
+                sources: ["local"],
+                multiple: false,
+                maxFiles: 1,
+              }}
+              onSuccess={(result) => {
+                const info = result.info as CloudinaryResult;
+                setPublicId(info.public_id);
+                const imageUrl = `https://res.cloudinary.com/${cloudName}/image/upload/${info.public_id}`;
+                setValue("imageUrl", imageUrl);
+              }}
+            >
+              {({ open }) => (
+                <Button type="button" onClick={() => open()}>
+                  Upload Image
+                </Button>
+              )}
+            </CldUploadWidget>
+          </div>
+          <input type="hidden" {...register("imageUrl")} />
+          {errors.imageUrl && (
+            <div className="rounded-md bg-red-50 px-2 py-1">
+              <ErrorMessage>{errors.imageUrl.message}</ErrorMessage>
             </div>
           )}
-        </div>
 
-        <TextArea placeholder="Mô tả" {...register("description")} />
-        {errors.description && (
-          <div className="rounded-md bg-red-50 px-2 py-1">
-            <ErrorMessage>{errors.description.message}</ErrorMessage>
+          <TextField.Root
+            placeholder="Tên sản phẩm"
+            {...register("name")}
+          ></TextField.Root>
+          {errors.name && (
+            <div className="rounded-md bg-red-50 px-2 py-1">
+              <ErrorMessage>{errors.name.message}</ErrorMessage>
+            </div>
+          )}
+
+          <TextField.Root
+            placeholder="Giá"
+            {...register("price", {
+              required: "Price is required",
+              valueAsNumber: true,
+            })}
+          ></TextField.Root>
+          {errors.price && (
+            <div className="rounded-md bg-red-50 px-2 py-1">
+              <ErrorMessage>{errors.price.message}</ErrorMessage>
+            </div>
+          )}
+
+          <div className="space-y-3">
+            <Controller
+              name="category"
+              control={control}
+              rules={{ required: "Category is required" }}
+              render={({ field }) => (
+                <CategoriesSelect
+                  category={(field.value as Category) ?? null}
+                  onChange={(val) => setValue("category", val)}
+                />
+              )}
+            />
+            {errors.category && (
+              <div className="rounded-md bg-red-50 px-2 py-1 mt-3">
+                <ErrorMessage>{errors.category.message}</ErrorMessage>
+              </div>
+            )}
           </div>
-        )}
 
-        <Button disabled={isSubmitting}>
-          Thêm Sản Phẩm {isSubmitting && <Spinner />}
-        </Button>
-      </form>
+          <TextArea placeholder="Mô tả" {...register("description")} />
+          {errors.description && (
+            <div className="rounded-md bg-red-50 px-2 py-1">
+              <ErrorMessage>{errors.description.message}</ErrorMessage>
+            </div>
+          )}
+
+          <Button disabled={isSubmitting}>
+            Thêm Sản Phẩm {isSubmitting && <Spinner />}
+          </Button>
+        </form>
+      </div>
     </div>
   );
 };
