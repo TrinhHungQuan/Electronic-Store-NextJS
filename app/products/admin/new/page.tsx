@@ -12,8 +12,13 @@ import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import CategoriesSelect from "../../_components/CategoriesSelect";
 import Spinner from "@/app/components/Spinner";
+import { CldImage, CldUploadWidget } from "next-cloudinary";
 
 type ProductForm = z.infer<typeof createProductSchema>;
+
+interface CloudinaryResult {
+  public_id: string;
+}
 
 const NewProductPage = () => {
   const router = useRouter();
@@ -28,6 +33,21 @@ const NewProductPage = () => {
   });
   const [error, setError] = useState("");
   const [isSubmitting, setSubmitting] = useState(false);
+  const [publicId, setPublicId] = useState("");
+  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+
+  const onSubmit = handleSubmit(async (data) => {
+    try {
+      setSubmitting(true);
+      await axios.post("/api/products", data);
+      router.push("/products/admin");
+    } catch (error) {
+      setSubmitting(false);
+      setError("An unexpected error occurred.");
+      console.error(error);
+    }
+  });
+
   return (
     <div className="max-w-xl space-y-3">
       <p className="text-xl font-bold">Thêm Sản Phẩm Mới</p>
@@ -38,20 +58,44 @@ const NewProductPage = () => {
         </Callout.Root>
       )}
 
-      <form
-        className="space-y-3"
-        onSubmit={handleSubmit(async (data) => {
-          try {
-            setSubmitting(true);
-            await axios.post("/api/products", data);
-            router.push("/products/admin");
-          } catch (error) {
-            setSubmitting(false);
-            setError("An unexpected error occurred.");
-            console.error(error);
-          }
-        })}
-      >
+      <form className="space-y-3" onSubmit={onSubmit}>
+        <div className="space-y-3">
+          {publicId && (
+            <CldImage
+              src={publicId}
+              width={270}
+              height={180}
+              alt="A product photo"
+            />
+          )}
+          <CldUploadWidget
+            uploadPreset="asdcaxax"
+            options={{
+              sources: ["local"],
+              multiple: false,
+              maxFiles: 1,
+            }}
+            onSuccess={(result) => {
+              const info = result.info as CloudinaryResult;
+              setPublicId(info.public_id);
+              const imageUrl = `https://res.cloudinary.com/${cloudName}/image/upload/${info.public_id}`;
+              setValue("imageUrl", imageUrl);
+            }}
+          >
+            {({ open }) => (
+              <Button type="button" onClick={() => open()}>
+                Upload Image
+              </Button>
+            )}
+          </CldUploadWidget>
+        </div>
+        <input type="hidden" {...register("imageUrl")} />
+        {errors.imageUrl && (
+          <div className="rounded-md bg-red-50 px-2 py-1">
+            <ErrorMessage>{errors.imageUrl.message}</ErrorMessage>
+          </div>
+        )}
+
         <TextField.Root
           placeholder="Tên sản phẩm"
           {...register("name")}
@@ -61,6 +105,7 @@ const NewProductPage = () => {
             <ErrorMessage>{errors.name.message}</ErrorMessage>
           </div>
         )}
+
         <TextField.Root
           placeholder="Giá"
           {...register("price", {
