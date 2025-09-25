@@ -1,18 +1,18 @@
 "use client";
 
 import ErrorMessage from "@/app/components/ErrorMessage";
+import Spinner from "@/app/components/Spinner";
 import { createProductSchema } from "@/app/validationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Category } from "@prisma/client";
 import { Button, Callout, TextArea, TextField } from "@radix-ui/themes";
 import axios from "axios";
+import { CldImage, CldUploadWidget } from "next-cloudinary";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import CategoriesSelect from "../../_components/CategoriesSelect";
-import Spinner from "@/app/components/Spinner";
-import { CldImage, CldUploadWidget } from "next-cloudinary";
 
 type ProductForm = z.infer<typeof createProductSchema>;
 
