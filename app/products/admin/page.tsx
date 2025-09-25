@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaImage } from "react-icons/fa";
 import React from "react";
+import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat("vi-VN").format(price);
@@ -49,15 +50,16 @@ const ProductAdminPage = async () => {
               </Table.Cell>
               <Table.Cell>
                 {product.name}
-                <div className="block md:hidden">
+                <div className="flex flex-row gap-2 md:hidden">
                   Giá: {formatPrice(product.price)} đồng
+                  <ProductCategoryBadge category={product.category} />
                 </div>
               </Table.Cell>
               <Table.Cell className="hidden md:table-cell">
                 {formatPrice(product.price)} đồng
               </Table.Cell>
               <Table.Cell className="hidden md:table-cell">
-                {product.category}
+                <ProductCategoryBadge category={product.category} />
               </Table.Cell>
             </Table.Row>
           ))}
