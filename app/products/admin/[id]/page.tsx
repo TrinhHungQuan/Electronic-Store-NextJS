@@ -3,7 +3,6 @@ import { prisma } from "@/prisma/client";
 import { Card, Flex, Heading, Text } from "@radix-ui/themes";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import React from "react";
 import { FaImage } from "react-icons/fa";
 
 interface Props {
@@ -24,7 +23,7 @@ const ProductAdminDetailPage = async ({ params }: Props) => {
   if (!product) notFound();
 
   return (
-    <div>
+    <div className="max-w-xl">
       <Card>
         {product.imageUrl ? (
           <Image
