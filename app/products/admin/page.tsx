@@ -5,6 +5,7 @@ import Link from "next/link";
 import { FaImage } from "react-icons/fa";
 import React from "react";
 import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
+import ProductAction from "./ProductAction";
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat("vi-VN").format(price);
@@ -14,11 +15,7 @@ const ProductAdminPage = async () => {
   const products = await prisma.product.findMany();
   return (
     <div>
-      <div className="mb-5">
-        <Button>
-          <Link href="/products/admin/new">New Product</Link>
-        </Button>
-      </div>
+      <ProductAction />
       <Table.Root variant="surface">
         <Table.Header>
           <Table.Row>
