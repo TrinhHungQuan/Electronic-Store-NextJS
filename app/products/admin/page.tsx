@@ -46,7 +46,9 @@ const ProductAdminPage = async () => {
                 )}
               </Table.Cell>
               <Table.Cell>
-                {product.name}
+                <Link href={`/products/admin/${product.id}`}>
+                  {product.name}
+                </Link>
                 <div className="flex flex-row gap-2 md:hidden">
                   Giá: {formatPrice(product.price)} đồng
                   <ProductCategoryBadge category={product.category} />
