@@ -1,11 +1,11 @@
 import { prisma } from "@/prisma/client";
-import { Button, Table } from "@radix-ui/themes";
+import { Table } from "@radix-ui/themes";
 import Image from "next/image";
-import Link from "next/link";
 import { FaImage } from "react-icons/fa";
 import React from "react";
 import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
 import ProductAction from "./ProductAction";
+import Link from "@/app/components/Link";
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat("vi-VN").format(price);
