@@ -6,7 +6,7 @@ const ProductAction = () => {
   return (
     <div className="mb-5">
       <Button>
-        <Link href="/products/admin/new">New Product</Link>
+        <Link href="/products/admin/new">Thêm Sản Phẩm</Link>
       </Button>
     </div>
   );

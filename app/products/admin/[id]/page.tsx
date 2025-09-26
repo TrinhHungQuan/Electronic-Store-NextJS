@@ -19,7 +19,7 @@ const ProductAdminDetailPage = async ({ params }: Props) => {
 
   return (
     <Grid columns={{ initial: "1", md: "2" }} gap="5">
-      <Box>
+      <Box className="max-w-xl">
         <ProductDetails product={product} />
       </Box>
       <Box>

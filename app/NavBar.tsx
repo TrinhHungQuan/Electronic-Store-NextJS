@@ -31,7 +31,7 @@ const NavBar = () => {
                 router.push("");
               }}
             >
-              Login
+              Đăng Nhập
             </Button>
             <FaShoppingCart
               className="w-6 h-6 cursor-pointer"
