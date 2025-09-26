@@ -55,6 +55,7 @@ const ProductForm = ({ title, product }: Props) => {
       if (product) await axios.patch("/api/products/" + product.id, data);
       else await axios.post("/api/products", data);
       router.push("/products/admin");
+      router.refresh();
     } catch (error) {
       setSubmitting(false);
       setError("An unexpected error occurred.");
