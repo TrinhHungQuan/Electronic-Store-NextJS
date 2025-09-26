@@ -1,9 +1,13 @@
 "use client";
 
 import { AlertDialog, Button, Flex } from "@radix-ui/themes";
+import axios from "axios";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 const DeleteProductButton = ({ productId }: { productId: number }) => {
+  const router = useRouter();
+
   return (
     <AlertDialog.Root>
       <AlertDialog.Trigger>
@@ -21,7 +25,16 @@ const DeleteProductButton = ({ productId }: { productId: number }) => {
             </Button>
           </AlertDialog.Cancel>
           <AlertDialog.Action>
-            <Button color="red">Xoá Sản Phẩm</Button>
+            <Button
+              color="red"
+              onClick={async () => {
+                await axios.delete("/api/products/" + productId);
+                router.push("/products/admin");
+                router.refresh();
+              }}
+            >
+              Xoá Sản Phẩm
+            </Button>
           </AlertDialog.Action>
         </Flex>
       </AlertDialog.Content>
