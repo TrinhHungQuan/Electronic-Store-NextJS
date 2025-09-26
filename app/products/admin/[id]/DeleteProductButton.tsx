@@ -1,5 +1,6 @@
 "use client";
 
+import Spinner from "@/app/components/Spinner";
 import { AlertDialog, Button, Flex } from "@radix-ui/themes";
 import axios from "axios";
 import { useRouter } from "next/navigation";
@@ -8,13 +9,16 @@ import React, { useState } from "react";
 const DeleteProductButton = ({ productId }: { productId: number }) => {
   const router = useRouter();
   const [error, setError] = useState(false);
+  const [isDeleting, setDeleting] = useState(false);
 
   const deleteProduct = async () => {
     try {
+      setDeleting(true);
       await axios.delete("/api/products/" + productId);
       router.push("/products/admin");
       router.refresh();
     } catch (error) {
+      setDeleting(false);
       setError(true);
     }
   };
@@ -23,7 +27,10 @@ const DeleteProductButton = ({ productId }: { productId: number }) => {
     <>
       <AlertDialog.Root>
         <AlertDialog.Trigger>
-          <Button color="red">Xoá Sản Phẩm</Button>
+          <Button color="red" disabled={isDeleting}>
+            Xoá Sản Phẩm
+            {isDeleting && <Spinner />}
+          </Button>
         </AlertDialog.Trigger>
         <AlertDialog.Content>
           <AlertDialog.Title>Xác Nhận Xoá Sản Phẩm</AlertDialog.Title>
