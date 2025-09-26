@@ -52,7 +52,8 @@ const ProductForm = ({ title, product }: Props) => {
   const onSubmit = handleSubmit(async (data) => {
     try {
       setSubmitting(true);
-      await axios.post("/api/products", data);
+      if (product) await axios.patch("/api/products/" + product.id, data);
+      else await axios.post("/api/products", data);
       router.push("/products/admin");
     } catch (error) {
       setSubmitting(false);
@@ -172,7 +173,7 @@ const ProductForm = ({ title, product }: Props) => {
           )}
 
           <Button disabled={isSubmitting}>
-            {product ? "Cập Nhật Sản Phẩm" : "Thêm Sản Phẩm"}
+            {product ? "Cập Nhật Sản Phẩm" : "Thêm Sản Phẩm"}{" "}
             {isSubmitting && <Spinner />}
           </Button>
         </form>
