@@ -34,3 +34,25 @@ export async function PATCH(
 
   return NextResponse.json(updateProduct);
 }
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  const { id } = await params;
+
+  const product = await prisma.product.findUnique({
+    where: { id: parseInt(id) },
+  });
+
+  if (!product)
+    return NextResponse.json({ error: "Invalid product" }, { status: 404 });
+
+  await prisma.product.delete({
+    where: {
+      id: product.id,
+    },
+  });
+
+  return NextResponse.json("");
+}
