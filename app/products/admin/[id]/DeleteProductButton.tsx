@@ -15,7 +15,7 @@ const DeleteProductButton = ({ productId }: { productId: number }) => {
     try {
       setDeleting(true);
       await axios.delete("/api/products/" + productId);
-      router.push("/products/admin");
+      router.push("/products/admin/list");
       router.refresh();
     } catch (error) {
       setDeleting(false);

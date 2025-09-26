@@ -54,7 +54,7 @@ const ProductForm = ({ title, product }: Props) => {
       setSubmitting(true);
       if (product) await axios.patch("/api/products/" + product.id, data);
       else await axios.post("/api/products", data);
-      router.push("/products/admin");
+      router.push("/products/admin/list");
       router.refresh();
     } catch (error) {
       setSubmitting(false);
