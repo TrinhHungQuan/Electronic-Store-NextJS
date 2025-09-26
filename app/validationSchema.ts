@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CategoryEnum } from "./constants";
 
-export const createProductSchema = z.object({
+export const productSchema = z.object({
   name: z.string().min(1, "Name is required").max(255, "Name too long"),
   description: z.string().min(1, "Description is required"),
   price: z.preprocess(

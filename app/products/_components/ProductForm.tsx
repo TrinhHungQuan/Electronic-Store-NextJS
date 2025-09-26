@@ -2,7 +2,7 @@
 
 import ErrorMessage from "@/app/components/ErrorMessage";
 import Spinner from "@/app/components/Spinner";
-import { createProductSchema } from "@/app/validationSchema";
+import { productSchema } from "@/app/validationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Category, Product } from "@prisma/client";
 import { Button, Callout, TextArea, TextField } from "@radix-ui/themes";
@@ -14,7 +14,7 @@ import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import CategoriesSelect from "./CategoriesSelect";
 
-type ProductFormData = z.infer<typeof createProductSchema>;
+type ProductFormData = z.infer<typeof productSchema>;
 
 interface CloudinaryResult {
   public_id: string;
@@ -34,7 +34,7 @@ const ProductForm = ({ title, product }: Props) => {
     setValue,
     formState: { errors },
   } = useForm<ProductFormData>({
-    resolver: zodResolver(createProductSchema),
+    resolver: zodResolver(productSchema),
   });
   const [error, setError] = useState("");
   const [isSubmitting, setSubmitting] = useState(false);
