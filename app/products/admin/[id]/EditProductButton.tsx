@@ -6,7 +6,7 @@ const EditProductButton = ({ productId }: { productId: number }) => {
   return (
     <Button>
       <Pencil2Icon />
-      <Link href={`/products/admin/${productId}/edit`}>Chỉnh Sửa</Link>
+      <Link href={`/products/admin/${productId}/edit`}>Chỉnh Sửa Sản Phẩm</Link>
     </Button>
   );
 };

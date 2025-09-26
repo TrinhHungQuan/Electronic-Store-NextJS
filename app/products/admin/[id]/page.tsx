@@ -1,8 +1,9 @@
 import { prisma } from "@/prisma/client";
-import { Box, Grid } from "@radix-ui/themes";
+import { Box, Flex, Grid } from "@radix-ui/themes";
 import { notFound } from "next/navigation";
 import EditProductButton from "./EditProductButton";
 import ProductDetails from "./ProductDetails";
+import DeleteProductButton from "./DeleteProductButton";
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -18,12 +19,15 @@ const ProductAdminDetailPage = async ({ params }: Props) => {
   if (!product) notFound();
 
   return (
-    <Grid columns={{ initial: "1", md: "2" }} gap="5">
-      <Box className="max-w-xl">
+    <Grid columns={{ initial: "1", md: "5" }} gap="5">
+      <Box className="lg:col-span-4">
         <ProductDetails product={product} />
       </Box>
       <Box>
-        <EditProductButton productId={product.id} />
+        <Flex direction="column" gap="4">
+          <EditProductButton productId={product.id} />
+          <DeleteProductButton productId={product.id} />
+        </Flex>
       </Box>
     </Grid>
   );
