@@ -1,6 +1,15 @@
 "use client";
 
-import { Box, Button, Container, Flex, TextField } from "@radix-ui/themes";
+import {
+  Avatar,
+  Box,
+  Button,
+  Container,
+  DropdownMenu,
+  Flex,
+  Text,
+  TextField,
+} from "@radix-ui/themes";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
@@ -27,14 +36,35 @@ const NavBar = () => {
             </TextField.Root>
           </Flex>
           <Flex gap="5" className="items-center">
-            <Button className="cursor-pointer">
-              {status === "authenticated" && (
-                <Link href="/api/auth/signout">Đăng Xuất</Link>
-              )}
-              {status === "unauthenticated" && (
+            {status === "authenticated" && (
+              <DropdownMenu.Root>
+                <DropdownMenu.Trigger>
+                  <Avatar
+                    src={session.user!.image!}
+                    fallback="?"
+                    size={"2"}
+                    className="cursor-pointer"
+                  />
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Content>
+                  <DropdownMenu.Label>
+                    <Text size="2">{session.user!.email}</Text>
+                  </DropdownMenu.Label>
+                  <DropdownMenu.Item>
+                    <Link href="/api/auth/signout">Đăng Xuất</Link>
+                  </DropdownMenu.Item>
+                </DropdownMenu.Content>
+              </DropdownMenu.Root>
+              // <Button className="cursor-pointer">
+              //   <Link href="/api/auth/signout">Đăng Xuất</Link>
+              // </Button>
+            )}
+            {status === "unauthenticated" && (
+              <Button className="cursor-pointer">
                 <Link href="/api/auth/signin">Đăng Nhập</Link>
-              )}
-            </Button>
+              </Button>
+            )}
+
             <FaShoppingCart
               className="w-6 h-6 cursor-pointer"
               onClick={() => {
