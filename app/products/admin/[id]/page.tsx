@@ -4,12 +4,15 @@ import { notFound } from "next/navigation";
 import EditProductButton from "./EditProductButton";
 import ProductDetails from "./ProductDetails";
 import DeleteProductButton from "./DeleteProductButton";
+import { getServerSession } from "next-auth";
+import authOptions from "@/app/auth/AuthOptions";
 
 interface Props {
   params: Promise<{ id: string }>;
 }
 
 const ProductAdminDetailPage = async ({ params }: Props) => {
+  const session = await getServerSession(authOptions);
   const { id } = await params;
 
   const product = await prisma.product.findUnique({
@@ -23,12 +26,14 @@ const ProductAdminDetailPage = async ({ params }: Props) => {
       <Box className="lg:col-span-4">
         <ProductDetails product={product} />
       </Box>
-      <Box>
-        <Flex direction="column" gap="4">
-          <EditProductButton productId={product.id} />
-          <DeleteProductButton productId={product.id} />
-        </Flex>
-      </Box>
+      {session && (
+        <Box>
+          <Flex direction="column" gap="4">
+            <EditProductButton productId={product.id} />
+            <DeleteProductButton productId={product.id} />
+          </Flex>
+        </Box>
+      )}
     </Grid>
   );
 };
