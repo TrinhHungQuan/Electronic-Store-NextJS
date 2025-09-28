@@ -5,6 +5,7 @@ import "./globals.css";
 import { Container, Theme } from "@radix-ui/themes";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
+import AuthProvider from "./auth/Provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,13 +30,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
-        <Theme accentColor="blue" radius="full">
-          <NavBar />
-          <main className="p-5">
-            <Container>{children}</Container>
-          </main>
-          <Footer />
-        </Theme>
+        <AuthProvider>
+          <Theme accentColor="blue" radius="full">
+            <NavBar />
+            <main className="p-5">
+              <Container>{children}</Container>
+            </main>
+            <Footer />
+          </Theme>
+        </AuthProvider>
       </body>
     </html>
   );

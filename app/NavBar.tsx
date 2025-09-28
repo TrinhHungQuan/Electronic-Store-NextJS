@@ -1,15 +1,17 @@
 "use client";
 
-import { Button, Container, Flex, TextField } from "@radix-ui/themes";
+import { Box, Button, Container, Flex, TextField } from "@radix-ui/themes";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { FaShoppingCart } from "react-icons/fa";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 
 const NavBar = () => {
   const router = useRouter();
+  const { status, data: session } = useSession();
   return (
     <nav className="border-b border-zinc-400 mb-5 px-5 py-3">
       <Container>
@@ -25,13 +27,13 @@ const NavBar = () => {
             </TextField.Root>
           </Flex>
           <Flex gap="5" className="items-center">
-            <Button
-              className="cursor-pointer"
-              onClick={() => {
-                router.push("");
-              }}
-            >
-              Đăng Nhập
+            <Button className="cursor-pointer">
+              {status === "authenticated" && (
+                <Link href="/api/auth/signout">Đăng Xuất</Link>
+              )}
+              {status === "unauthenticated" && (
+                <Link href="/api/auth/signin">Đăng Nhập</Link>
+              )}
             </Button>
             <FaShoppingCart
               className="w-6 h-6 cursor-pointer"
