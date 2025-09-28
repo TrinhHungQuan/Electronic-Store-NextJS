@@ -64,17 +64,19 @@ const AuthStatus = () => {
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <Avatar
-          src={session!.user!.image!}
-          fallback="?"
-          size={"2"}
-          className="cursor-pointer"
-          referrerPolicy="no-referrer"
-        />
+        <button className="cursor-pointer rounded-full border-none bg-transparent">
+          <Avatar
+            src={session?.user?.image ?? undefined}
+            fallback={session?.user?.name?.[0] ?? "?"}
+            size={"2"}
+            className="cursor-pointer"
+            referrerPolicy="no-referrer"
+          />
+        </button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content>
         <DropdownMenu.Label>
-          <Text size="2">{session!.user!.email}</Text>
+          <Text size="2">{session?.user?.email}</Text>
         </DropdownMenu.Label>
         <DropdownMenu.Item>
           <Link href="/api/auth/signout">Đăng Xuất</Link>
