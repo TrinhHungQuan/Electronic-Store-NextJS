@@ -65,6 +65,10 @@ const authOptions: NextAuthOptions = {
       return session;
     },
   },
+  pages: {
+    signIn: "/auth/login",
+    signOut: "/auth/logout",
+  },
 };
 
 export default authOptions;

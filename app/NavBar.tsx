@@ -1,22 +1,24 @@
 "use client";
 
 import {
+  AlertDialog,
   Avatar,
   Box,
   Button,
   Container,
   DropdownMenu,
   Flex,
+  Spinner,
   Text,
   TextField,
 } from "@radix-ui/themes";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
+import React, { useState } from "react";
 import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { FaShoppingCart } from "react-icons/fa";
 import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 
@@ -54,6 +56,7 @@ const NavBar = () => {
 
 const AuthStatus = () => {
   const { status, data: session } = useSession();
+  const [open, setOpen] = useState(false);
 
   if (status === "loading") return <Skeleton width="3rem" />;
   if (status === "unauthenticated")
@@ -63,30 +66,55 @@ const AuthStatus = () => {
       </Button>
     );
   return (
-    <DropdownMenu.Root>
-      <DropdownMenu.Trigger>
-        <button className="cursor-pointer rounded-full border-none bg-transparent">
-          <Avatar
-            src={session?.user?.image ?? undefined}
-            fallback={session?.user?.name?.[0] ?? "?"}
-            size={"2"}
+    <>
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger>
+          <button className="cursor-pointer rounded-full border-none bg-transparent">
+            <Avatar
+              src={session?.user?.image ?? undefined}
+              fallback={session?.user?.name?.[0] ?? "?"}
+              size={"2"}
+              className="cursor-pointer"
+              referrerPolicy="no-referrer"
+            />
+          </button>
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Content>
+          <DropdownMenu.Label>
+            <Text size="2">{session?.user?.email}</Text>
+          </DropdownMenu.Label>
+          <DropdownMenu.Item
             className="cursor-pointer"
-            referrerPolicy="no-referrer"
-          />
-        </button>
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Content>
-        <DropdownMenu.Label>
-          <Text size="2">{session?.user?.email}</Text>
-        </DropdownMenu.Label>
-        <DropdownMenu.Item>
-          <Link href="/api/auth/signout">Đăng Xuất</Link>
-        </DropdownMenu.Item>
-      </DropdownMenu.Content>
-    </DropdownMenu.Root>
-    // <Button className="cursor-pointer">
-    //   <Link href="/api/auth/signout">Đăng Xuất</Link>
-    // </Button>
+            onClick={() => setOpen(true)}
+          >
+            Đăng Xuất
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Root>
+      <AlertDialog.Root open={open} onOpenChange={setOpen}>
+        <AlertDialog.Content>
+          <AlertDialog.Title>Xác nhận đăng xuất</AlertDialog.Title>
+          <AlertDialog.Description>
+            Bạn có chắc chắn muốn đăng xuất khỏi hệ thống?
+          </AlertDialog.Description>
+          <Flex mt="4" gap="3" justify="end">
+            <AlertDialog.Cancel>
+              <Button variant="soft" color="gray">
+                Huỷ
+              </Button>
+            </AlertDialog.Cancel>
+            <AlertDialog.Action>
+              <Button
+                color="red"
+                onClick={() => signOut({ callbackUrl: "/api/auth/signin" })}
+              >
+                Đăng Xuất
+              </Button>
+            </AlertDialog.Action>
+          </Flex>
+        </AlertDialog.Content>
+      </AlertDialog.Root>
+    </>
   );
 };
 
