@@ -81,7 +81,9 @@ const AuthStatus = () => {
         </DropdownMenu.Trigger>
         <DropdownMenu.Content>
           <DropdownMenu.Label>
-            <Text size="2">{session?.user?.email}</Text>
+            <Text size="2">
+              {session?.user?.email} ({session?.user?.name})
+            </Text>
           </DropdownMenu.Label>
           <DropdownMenu.Item
             className="cursor-pointer"

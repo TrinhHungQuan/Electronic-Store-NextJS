@@ -1,12 +1,13 @@
 "use client";
 
-import { Button, Callout, TextField } from "@radix-ui/themes";
+import { Button, Callout, Flex, Text, TextField } from "@radix-ui/themes";
 import { getProviders, signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { FaGoogle } from "react-icons/fa";
+import Link from "@/app/components/Link";
 
 const LoginPage = () => {
   const [providers, setProviders] = useState<any>(null);
@@ -73,7 +74,13 @@ const LoginPage = () => {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <Button>Đăng Nhập</Button>
+          <Flex direction="column" gap="3">
+            <Text className="text-sm pl-1">
+              Chưa có tài khoản, đăng kí ngay{" "}
+              <Link href="/register">tại đây</Link>.
+            </Text>
+            <Button>Đăng Nhập</Button>
+          </Flex>
         </form>
 
         {providers?.google && (

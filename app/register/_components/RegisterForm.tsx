@@ -1,10 +1,11 @@
 "use client";
 
 import ErrorMessage from "@/app/components/ErrorMessage";
+import Link from "@/app/components/Link";
 import Spinner from "@/app/components/Spinner";
 import { registerSchema, RegisterFormData } from "@/app/validationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Button, Callout, TextField } from "@radix-ui/themes";
+import { Button, Callout, Flex, TextField, Text } from "@radix-ui/themes";
 import axios from "axios";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -96,9 +97,15 @@ const RegisterForm = ({ title }: Props) => {
             </div>
           )}
 
-          <Button disabled={isSubmitting}>
-            Đăng Ký {isSubmitting && <Spinner />}
-          </Button>
+          <Flex direction="column" gap="3">
+            <Text className="text-sm pl-1">
+              Đã có tài khoản, đăng nhập ngay{" "}
+              <Link href="/api/auth/signin">tại đây</Link>.
+            </Text>
+            <Button disabled={isSubmitting}>
+              Đăng Ký {isSubmitting && <Spinner />}
+            </Button>
+          </Flex>
         </form>
       </div>
     </div>
