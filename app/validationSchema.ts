@@ -21,3 +21,17 @@ export const productSchema = z.object({
     z.string().url("Invalid image URL").optional()
   ),
 });
+
+export const registerSchema = z
+  .object({
+    name: z.string().min(1, "Name is required"),
+    email: z.string().email("Invalid email"),
+    password: z.string().min(5, "Password must be at least 5 characters"),
+    confirmPassword: z.string().min(5, "Confirm password is required."),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match",
+    path: ["confirmPassword"],
+  });
+
+export type RegisterFormData = z.infer<typeof registerSchema>;

@@ -32,6 +32,7 @@ export async function POST(request: NextRequest) {
       email: body.email,
       name: body.name,
       hashedPassword,
+      role: "USER",
     },
   });
 
