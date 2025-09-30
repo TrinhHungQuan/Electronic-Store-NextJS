@@ -56,7 +56,10 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
           <Table.Row>
             <Table.ColumnHeaderCell></Table.ColumnHeaderCell>
             {columns.map((column) => (
-              <Table.ColumnHeaderCell key={column.value}>
+              <Table.ColumnHeaderCell
+                key={column.value}
+                className={column.className}
+              >
                 <NextLink
                   href={{
                     query: { ...resolvedSearchParams, orderBy: column.value },

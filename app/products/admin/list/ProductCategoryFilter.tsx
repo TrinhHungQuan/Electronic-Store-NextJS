@@ -35,6 +35,7 @@ const ProductCategoryFilter = () => {
 
   return (
     <Select.Root
+      defaultValue={searchParams.get("category") || "ALL"}
       onValueChange={(category) => {
         const params = new URLSearchParams(searchParams.toString());
         if (category && category !== "ALL") {
