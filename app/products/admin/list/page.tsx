@@ -5,18 +5,31 @@ import { Table } from "@radix-ui/themes";
 import Image from "next/image";
 import { FaImage } from "react-icons/fa";
 import ProductAction from "./ProductAction";
-import { Category } from "@prisma/client";
+import { Category, Product } from "@prisma/client";
+import NextLink from "next/link";
+import { ArrowUpIcon } from "@radix-ui/react-icons";
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat("vi-VN").format(price);
 };
 
 interface Props {
-  searchParams: { category: Category };
+  searchParams: { category: Category; orderBy: keyof Product };
 }
 
 const ProductAdminPage = async ({ searchParams }: Props) => {
   const resolvedSearchParams = await searchParams;
+
+  const columns: { label: string; value: keyof Product; className?: string }[] =
+    [
+      { label: "Sản phẩm", value: "name" },
+      { label: "Giá", value: "price", className: "hidden md:table-cell" },
+      {
+        label: "Phân loại",
+        value: "category",
+        className: "hidden md:table-cell",
+      },
+    ];
 
   const categories = Object.values(Category);
   const category = categories.includes(resolvedSearchParams.category)
@@ -35,13 +48,20 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
         <Table.Header>
           <Table.Row>
             <Table.ColumnHeaderCell></Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell>Sản Phẩm</Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell className="hidden md:table-cell">
-              Giá
-            </Table.ColumnHeaderCell>
-            <Table.ColumnHeaderCell className="hidden md:table-cell">
-              Phân Loại
-            </Table.ColumnHeaderCell>
+            {columns.map((column) => (
+              <Table.ColumnHeaderCell key={column.value}>
+                <NextLink
+                  href={{
+                    query: { ...resolvedSearchParams, orderBy: column.value },
+                  }}
+                >
+                  {column.label}
+                </NextLink>
+                {column.value === resolvedSearchParams.orderBy && (
+                  <ArrowUpIcon className="inline" />
+                )}
+              </Table.ColumnHeaderCell>
+            ))}
           </Table.Row>
         </Table.Header>
         <Table.Body>
