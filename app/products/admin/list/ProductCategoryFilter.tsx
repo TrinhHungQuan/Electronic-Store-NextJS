@@ -1,6 +1,7 @@
 "use client";
 
 import { Select } from "@radix-ui/themes";
+import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 
 // REFRIGERATOR
@@ -29,8 +30,22 @@ const categories: { label: string; value: string }[] = [
 ];
 
 const ProductCategoryFilter = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
   return (
-    <Select.Root>
+    <Select.Root
+      onValueChange={(category) => {
+        const params = new URLSearchParams(searchParams.toString());
+        if (category && category !== "ALL") {
+          params.set("category", category);
+        } else {
+          params.delete("category");
+        }
+        const query = params.size ? "?" + params.toString() : "";
+        router.push("/products/admin/list" + query);
+      }}
+    >
       <Select.Trigger placeholder="Filter by category..." />
       <Select.Content>
         {categories.map((category) => (

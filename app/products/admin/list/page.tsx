@@ -5,13 +5,29 @@ import { Table } from "@radix-ui/themes";
 import Image from "next/image";
 import { FaImage } from "react-icons/fa";
 import ProductAction from "./ProductAction";
+import { Category } from "@prisma/client";
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat("vi-VN").format(price);
 };
 
-const ProductAdminPage = async () => {
-  const products = await prisma.product.findMany();
+interface Props {
+  searchParams: { category: Category };
+}
+
+const ProductAdminPage = async ({ searchParams }: Props) => {
+  const resolvedSearchParams = await searchParams;
+
+  const categories = Object.values(Category);
+  const category = categories.includes(resolvedSearchParams.category)
+    ? resolvedSearchParams.category
+    : undefined;
+
+  const products = await prisma.product.findMany({
+    where: {
+      category,
+    },
+  });
   return (
     <div>
       <ProductAction />
