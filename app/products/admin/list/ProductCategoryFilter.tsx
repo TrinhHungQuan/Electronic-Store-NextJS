@@ -18,6 +18,7 @@ import React from "react";
 const categories: { label: string; value: string }[] = [
   { label: "Tất cả", value: "ALL" },
   { label: "Tủ lạnh", value: "REFRIGERATOR" },
+  { label: "Máy lạnh", value: "AIR_CONDITIONER" },
   { label: "TV", value: "TV" },
   { label: "Máy giặt", value: "WASHING_MACHINE" },
   { label: "Đồ điện tử", value: "ELECTRONIC" },

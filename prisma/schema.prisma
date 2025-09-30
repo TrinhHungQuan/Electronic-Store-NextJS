@@ -12,6 +12,7 @@ datasource db {
 
 enum Category {
   REFRIGERATOR
+  AIR_CONDITIONER
   TV
   WASHING_MACHINE
   ELECTRONIC

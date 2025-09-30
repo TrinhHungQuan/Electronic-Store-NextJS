@@ -9,6 +9,7 @@ interface Props {
 
 const categories: Record<Category, { label: string }> = {
   REFRIGERATOR: { label: "Tủ lạnh" },
+  AIR_CONDITIONER: { label: "Máy lạnh" },
   TV: { label: "TV" },
   WASHING_MACHINE: { label: "Máy giặt" },
   ELECTRONIC: { label: "Đồ điện tử" },

@@ -24,6 +24,7 @@ const categoryMap: Record<
   }
 > = {
   REFRIGERATOR: { label: "Tủ lạnh", color: "red" },
+  AIR_CONDITIONER: { label: "Máy lạnh", color: "gray" },
   TV: { label: "TV", color: "blue" },
   WASHING_MACHINE: { label: "Máy giặt", color: "purple" },
   ELECTRONIC: { label: "Đồ điện tử", color: "yellow" },
