@@ -1,20 +1,25 @@
 import Link from "@/app/components/Link";
 import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
 import { prisma } from "@/prisma/client";
-import { Table } from "@radix-ui/themes";
+import { Flex, Table } from "@radix-ui/themes";
 import Image from "next/image";
 import { FaImage } from "react-icons/fa";
 import ProductAction from "./ProductAction";
 import { Category, Product } from "@prisma/client";
 import NextLink from "next/link";
 import { ArrowUpIcon } from "@radix-ui/react-icons";
+import Pagination from "@/app/components/Pagination";
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat("vi-VN").format(price);
 };
 
 interface Props {
-  searchParams: { category: Category; orderBy: keyof Product };
+  searchParams: {
+    category: Category;
+    orderBy: keyof Product;
+    page: string;
+  };
 }
 
 const ProductAdminPage = async ({ searchParams }: Props) => {
@@ -35,6 +40,7 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
   const category = categories.includes(resolvedSearchParams.category)
     ? resolvedSearchParams.category
     : undefined;
+  const where = { category };
 
   const orderBy = columns
     .map((column) => column.value)
@@ -42,14 +48,20 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
     ? { [resolvedSearchParams.orderBy]: "asc" }
     : undefined;
 
+  const page = parseInt(resolvedSearchParams.page) || 1;
+  const pageSize = 10;
+
   const products = await prisma.product.findMany({
-    where: {
-      category,
-    },
+    where,
     orderBy,
+    skip: (page - 1) * pageSize,
+    take: pageSize,
   });
+
+  const productCount = await prisma.product.count({ where });
+
   return (
-    <div>
+    <Flex className="flex-col gap-2">
       <ProductAction />
       <Table.Root variant="surface">
         <Table.Header>
@@ -109,7 +121,12 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
           ))}
         </Table.Body>
       </Table.Root>
-    </div>
+      <Pagination
+        pageSize={pageSize}
+        currentPage={page}
+        itemCount={productCount}
+      />
+    </Flex>
   );
 };
 
