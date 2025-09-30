@@ -1,14 +1,16 @@
-import { Button } from "@radix-ui/themes";
+import { Button, Flex } from "@radix-ui/themes";
 import Link from "next/link";
 import React from "react";
+import ProductCategoryFilter from "./ProductCategoryFilter";
 
 const ProductAction = () => {
   return (
-    <div className="mb-5">
+    <Flex mb="5" justify="between">
+      <ProductCategoryFilter />
       <Button>
         <Link href="/products/admin/new">Thêm Sản Phẩm</Link>
       </Button>
-    </div>
+    </Flex>
   );
 };
 
