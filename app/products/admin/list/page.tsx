@@ -36,10 +36,17 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
     ? resolvedSearchParams.category
     : undefined;
 
+  const orderBy = columns
+    .map((column) => column.value)
+    .includes(resolvedSearchParams.orderBy)
+    ? { [resolvedSearchParams.orderBy]: "asc" }
+    : undefined;
+
   const products = await prisma.product.findMany({
     where: {
       category,
     },
+    orderBy,
   });
   return (
     <div>
