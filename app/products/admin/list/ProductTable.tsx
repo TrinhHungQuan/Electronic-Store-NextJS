@@ -1,0 +1,101 @@
+import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
+import { ArrowUpIcon } from "@radix-ui/react-icons";
+import { Table } from "@radix-ui/themes";
+import Link from "next/link";
+import React from "react";
+import { FaImage } from "react-icons/fa";
+import NextLink from "next/link";
+import Image from "next/image";
+import { Category, Product } from "@prisma/client";
+
+export interface ProductQuery {
+  category: Category;
+  orderBy: keyof Product;
+  page: string;
+}
+
+interface Props {
+  searchParams: ProductQuery;
+  products: Product[];
+}
+
+const ProductTable = async ({ searchParams, products }: Props) => {
+  const resolvedSearchParams = await searchParams;
+
+  const formatPrice = (price: number) => {
+    return new Intl.NumberFormat("vi-VN").format(price);
+  };
+
+  return (
+    <Table.Root variant="surface">
+      <Table.Header>
+        <Table.Row>
+          <Table.ColumnHeaderCell></Table.ColumnHeaderCell>
+          {columns.map((column) => (
+            <Table.ColumnHeaderCell
+              key={column.value}
+              className={column.className}
+            >
+              <NextLink
+                href={{
+                  query: { ...resolvedSearchParams, orderBy: column.value },
+                }}
+              >
+                {column.label}
+              </NextLink>
+              {column.value === resolvedSearchParams.orderBy && (
+                <ArrowUpIcon className="inline" />
+              )}
+            </Table.ColumnHeaderCell>
+          ))}
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {products.map((product) => (
+          <Table.Row key={product.id}>
+            <Table.Cell>
+              {product.imageUrl ? (
+                <Image
+                  src={product.imageUrl}
+                  alt={product.name}
+                  width={50}
+                  height={50}
+                  style={{ objectFit: "cover", borderRadius: "6px" }}
+                />
+              ) : (
+                <FaImage className="w-10 h-10" />
+              )}
+            </Table.Cell>
+            <Table.Cell>
+              <Link href={`/products/admin/${product.id}`}>{product.name}</Link>
+              <div className="flex flex-row gap-2 md:hidden">
+                Giá: {formatPrice(product.price)} đồng
+                <ProductCategoryBadge category={product.category} />
+              </div>
+            </Table.Cell>
+            <Table.Cell className="hidden md:table-cell">
+              {formatPrice(product.price)} đồng
+            </Table.Cell>
+            <Table.Cell className="hidden md:table-cell">
+              <ProductCategoryBadge category={product.category} />
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Root>
+  );
+};
+
+const columns: { label: string; value: keyof Product; className?: string }[] = [
+  { label: "Sản phẩm", value: "name" },
+  { label: "Giá", value: "price", className: "hidden md:table-cell" },
+  {
+    label: "Phân loại",
+    value: "category",
+    className: "hidden md:table-cell",
+  },
+];
+
+export const columnNames = columns.map((column) => column.value);
+
+export default ProductTable;

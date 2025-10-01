@@ -5,7 +5,7 @@ import ProductCategoryFilter from "./ProductCategoryFilter";
 
 const ProductAction = () => {
   return (
-    <Flex mb="5" justify="between">
+    <Flex justify="between">
       <ProductCategoryFilter />
       <Button>
         <Link href="/products/admin/new">Thêm Sản Phẩm</Link>
