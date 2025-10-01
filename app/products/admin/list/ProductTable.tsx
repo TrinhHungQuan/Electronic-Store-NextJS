@@ -1,5 +1,5 @@
 import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
-import { ArrowUpIcon } from "@radix-ui/react-icons";
+import { ArrowDownIcon, ArrowUpIcon } from "@radix-ui/react-icons";
 import { Table } from "@radix-ui/themes";
 import Link from "next/link";
 import React from "react";
@@ -11,6 +11,8 @@ import { Category, Product } from "@prisma/client";
 export interface ProductQuery {
   category: Category;
   orderBy: keyof Product;
+  direction: "asc" | "desc";
+  pageSize: string;
   page: string;
 }
 
@@ -31,23 +33,36 @@ const ProductTable = async ({ searchParams, products }: Props) => {
       <Table.Header>
         <Table.Row>
           <Table.ColumnHeaderCell></Table.ColumnHeaderCell>
-          {columns.map((column) => (
-            <Table.ColumnHeaderCell
-              key={column.value}
-              className={column.className}
-            >
-              <NextLink
-                href={{
-                  query: { ...resolvedSearchParams, orderBy: column.value },
-                }}
+          {columns.map((column) => {
+            const isActive = column.value === resolvedSearchParams.orderBy;
+            const direction =
+              resolvedSearchParams.direction === "desc" ? "desc" : "asc";
+            return (
+              <Table.ColumnHeaderCell
+                key={column.value}
+                className={column.className}
               >
-                {column.label}
-              </NextLink>
-              {column.value === resolvedSearchParams.orderBy && (
-                <ArrowUpIcon className="inline" />
-              )}
-            </Table.ColumnHeaderCell>
-          ))}
+                <NextLink
+                  href={{
+                    query: {
+                      ...resolvedSearchParams,
+                      orderBy: column.value,
+                      direction:
+                        isActive && direction === "asc" ? "desc" : "asc",
+                    },
+                  }}
+                >
+                  {column.label}
+                </NextLink>
+                {isActive &&
+                  (direction === "asc" ? (
+                    <ArrowUpIcon className="inline" />
+                  ) : (
+                    <ArrowDownIcon className="inline" />
+                  ))}
+              </Table.ColumnHeaderCell>
+            );
+          })}
         </Table.Row>
       </Table.Header>
       <Table.Body>

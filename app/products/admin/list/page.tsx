@@ -4,6 +4,7 @@ import { Flex } from "@radix-ui/themes";
 import ProductAction from "./ProductAction";
 import Pagination from "@/app/components/Pagination";
 import ProductTable, { columnNames, ProductQuery } from "./ProductTable";
+import PageSizeSelect from "@/app/components/PageSizeSelect";
 
 interface Props {
   searchParams: ProductQuery;
@@ -18,12 +19,17 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
     : undefined;
   const where = { category };
 
-  const orderBy = columnNames.includes(resolvedSearchParams.orderBy)
-    ? { [resolvedSearchParams.orderBy]: "asc" }
-    : undefined;
+  const orderBy =
+    columnNames.includes(resolvedSearchParams.orderBy) &&
+    (resolvedSearchParams.direction === "asc" ||
+      resolvedSearchParams.direction === "desc")
+      ? {
+          [resolvedSearchParams.orderBy]: resolvedSearchParams.direction,
+        }
+      : undefined;
 
   const page = parseInt(resolvedSearchParams.page) || 1;
-  const pageSize = 10;
+  const pageSize = parseInt(resolvedSearchParams.pageSize) || 10;
 
   const products = await prisma.product.findMany({
     where,
@@ -38,11 +44,14 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
     <Flex className="flex-col gap-2">
       <ProductAction />
       <ProductTable searchParams={resolvedSearchParams} products={products} />
-      <Pagination
-        pageSize={pageSize}
-        currentPage={page}
-        itemCount={productCount}
-      />
+      <Flex gap="2">
+        <Pagination
+          pageSize={pageSize}
+          currentPage={page}
+          itemCount={productCount}
+        />
+        <PageSizeSelect />
+      </Flex>
     </Flex>
   );
 };
