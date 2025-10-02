@@ -4,7 +4,7 @@ import ErrorMessage from "@/app/components/ErrorMessage";
 import Spinner from "@/app/components/Spinner";
 import { productSchema } from "@/app/validationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Category, Product } from "@prisma/client";
+import { Product, ProductImage, Category } from "@prisma/client";
 import { Button, Callout, TextArea, TextField } from "@radix-ui/themes";
 import axios from "axios";
 import { CldImage, CldUploadWidget } from "next-cloudinary";
@@ -15,6 +15,7 @@ import { z } from "zod";
 import CategoriesSelect from "./CategoriesSelect";
 
 type ProductFormData = z.infer<typeof productSchema>;
+type ProductWithImages = Product & { images: ProductImage[] };
 
 interface CloudinaryResult {
   public_id: string;
@@ -22,7 +23,7 @@ interface CloudinaryResult {
 
 interface Props {
   title: string;
-  product?: Product;
+  product?: ProductWithImages;
 }
 
 const ProductForm = ({ title, product }: Props) => {
@@ -38,14 +39,17 @@ const ProductForm = ({ title, product }: Props) => {
   });
   const [error, setError] = useState("");
   const [isSubmitting, setSubmitting] = useState(false);
-  const [publicId, setPublicId] = useState<string>(
-    product?.imageUrl
-      ? product.imageUrl
-          .split("/")
-          .pop()
-          ?.replace(/\.[^/.]+$/, "") || ""
-      : ""
+  const [images, setImages] = useState<string[]>(
+    product?.images?.map((i) => i.url) || []
   );
+  // const [publicId, setPublicId] = useState<string>(
+  //   product?.imageUrl
+  //     ? product.imageUrl
+  //         .split("/")
+  //         .pop()
+  //         ?.replace(/\.[^/.]+$/, "") || ""
+  //     : ""
+  // );
 
   const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
@@ -76,7 +80,7 @@ const ProductForm = ({ title, product }: Props) => {
 
         <form className="space-y-3" onSubmit={onSubmit}>
           <div className="space-y-3">
-            {(publicId || product?.imageUrl) && (
+            {/* {(publicId || product?.imageUrl) && (
               <CldImage
                 src={(publicId || product?.imageUrl) as string}
                 width={270}
@@ -103,10 +107,57 @@ const ProductForm = ({ title, product }: Props) => {
                   {product?.imageUrl ? "Cập Nhật Ảnh" : "Thêm Ảnh"}
                 </Button>
               )}
+            </CldUploadWidget> */}
+            <div className="flex gap-2 flex-wrap">
+              {images.map((img, idx) => (
+                <div key={idx} className="relative">
+                  <CldImage
+                    src={img} // now it's a full URL, works fine
+                    width={150}
+                    height={100}
+                    alt="Product image"
+                  />
+                  <button
+                    type="button"
+                    className="absolute top-0 right-0 bg-red-600 text-white px-1 rounded"
+                    onClick={() => {
+                      const newArr = images.filter((_, i) => i !== idx);
+                      setImages(newArr);
+                      setValue("images", newArr, { shouldValidate: true });
+                    }}
+                  >
+                    ✕
+                  </button>
+                </div>
+              ))}
+            </div>
+            <CldUploadWidget
+              uploadPreset="asdcaxax"
+              options={{
+                sources: ["local"],
+                multiple: true,
+                maxFiles: 5,
+              }}
+              onSuccess={(result) => {
+                const info = result.info as any; // CloudinaryResult
+                const secureUrl = info.secure_url; // 👈 real URL
+
+                setImages((prev) => {
+                  const newArr = [...prev, secureUrl];
+                  setValue("images", newArr, { shouldValidate: true });
+                  return newArr;
+                });
+              }}
+            >
+              {({ open }) => (
+                <Button type="button" onClick={() => open()}>
+                  {product ? "Cập Nhật Ảnh" : "Thêm Ảnh"}
+                </Button>
+              )}
             </CldUploadWidget>
           </div>
 
-          <input
+          {/* <input
             type="hidden"
             {...register("imageUrl")}
             defaultValue={product?.imageUrl ?? ""}
@@ -114,6 +165,16 @@ const ProductForm = ({ title, product }: Props) => {
           {errors.imageUrl && (
             <div className="rounded-md bg-red-50 px-2 py-1">
               <ErrorMessage>{errors.imageUrl.message}</ErrorMessage>
+            </div>
+          )} */}
+
+          <input type="hidden" {...register("images")} value={images} />
+          {errors.images && (
+            <div className="rounded-md bg-red-50 px-2 py-1">
+              {" "}
+              <ErrorMessage>
+                {errors.images.message as string}
+              </ErrorMessage>{" "}
             </div>
           )}
 

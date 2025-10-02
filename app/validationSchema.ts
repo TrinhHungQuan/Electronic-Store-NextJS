@@ -16,10 +16,9 @@ export const productSchema = z.object({
     )
     .optional(),
   category: CategoryEnum,
-  imageUrl: z.preprocess(
-    (val) => (val === "" ? undefined : val),
-    z.string().url("Invalid image URL").optional()
-  ),
+  images: z
+    .array(z.string().url("Invalid image URL"))
+    .min(1, "At least one image is required"),
 });
 
 export const registerSchema = z

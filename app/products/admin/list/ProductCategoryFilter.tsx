@@ -4,17 +4,6 @@ import { Select } from "@radix-ui/themes";
 import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 
-// REFRIGERATOR
-//   TV
-//   WASHING_MACHINE
-//   ELECTRONIC
-//   RICE_COOKER
-//   GAS_STOVE
-//   BIKE
-//   ELECTRIC_BIKE
-//   WATER_FILTER
-//   OTHER
-
 const categories: { label: string; value: string }[] = [
   { label: "Tất cả", value: "ALL" },
   { label: "Tủ lạnh", value: "REFRIGERATOR" },
@@ -39,6 +28,9 @@ const ProductCategoryFilter = () => {
       defaultValue={searchParams.get("category") || "ALL"}
       onValueChange={(category) => {
         const params = new URLSearchParams(searchParams.toString());
+
+        params.delete("page");
+
         if (category && category !== "ALL") {
           params.set("category", category);
         } else {

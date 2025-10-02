@@ -17,6 +17,7 @@ const ProductAdminDetailPage = async ({ params }: Props) => {
 
   const product = await prisma.product.findUnique({
     where: { id: parseInt(id) },
+    include: { images: true },
   });
 
   if (!product) notFound();

@@ -1,12 +1,12 @@
 import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
 import { ArrowDownIcon, ArrowUpIcon } from "@radix-ui/react-icons";
 import { Table } from "@radix-ui/themes";
-import Link from "next/link";
 import React from "react";
 import { FaImage } from "react-icons/fa";
 import NextLink from "next/link";
 import Image from "next/image";
-import { Category, Product } from "@prisma/client";
+import { Category, Product, ProductImage } from "@prisma/client";
+import Link from "@/app/components/Link";
 
 export interface ProductQuery {
   category: Category;
@@ -16,9 +16,11 @@ export interface ProductQuery {
   page: string;
 }
 
+type ProductWithImages = Product & { images: ProductImage[] };
+
 interface Props {
   searchParams: ProductQuery;
-  products: Product[];
+  products: ProductWithImages[];
 }
 
 const ProductTable = async ({ searchParams, products }: Props) => {
@@ -69,13 +71,13 @@ const ProductTable = async ({ searchParams, products }: Props) => {
         {products.map((product) => (
           <Table.Row key={product.id}>
             <Table.Cell>
-              {product.imageUrl ? (
+              {product.images && product.images.length > 0 ? (
                 <Image
-                  src={product.imageUrl}
+                  src={product.images[0].url}
                   alt={product.name}
                   width={50}
                   height={50}
-                  style={{ objectFit: "cover", borderRadius: "6px" }}
+                  className="object-contain"
                 />
               ) : (
                 <FaImage className="w-10 h-10" />

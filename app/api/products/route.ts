@@ -21,7 +21,9 @@ export async function POST(request: NextRequest) {
       price: body.price,
       stock: body.stock,
       category: body.category,
-      imageUrl: body.imageUrl ?? null,
+      images: {
+        create: body.images.map((url: string) => ({ url })),
+      },
     },
   });
 

@@ -36,6 +36,7 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
     orderBy,
     skip: (page - 1) * pageSize,
     take: pageSize,
+    include: { images: true },
   });
 
   const productCount = await prisma.product.count({ where });
