@@ -1,16 +1,12 @@
-import Pagination from "./components/Pagination";
+import { Flex } from "@radix-ui/themes";
+import CategoriesMenu from "./CategoriesMenu";
+import ProductsMenu from "./ProductsMenu";
 
-export default async function Home({
-  searchParams,
-}: {
-  searchParams: { page: string };
-}) {
-  const resolvedSearchParams = await searchParams;
+export default async function Home() {
   return (
-    <Pagination
-      itemCount={100}
-      pageSize={10}
-      currentPage={parseInt(resolvedSearchParams.page)}
-    />
+    <Flex direction="column" gap="5">
+      <CategoriesMenu />
+      <ProductsMenu />
+    </Flex>
   );
 }

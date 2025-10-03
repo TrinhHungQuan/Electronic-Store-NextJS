@@ -47,7 +47,7 @@ const Footer = () => {
               {status === "authenticated" ? (
                 <>
                   <Text>Đăng nhập</Text>
-                  <Text>Đăng xuất</Text>
+                  <Text>Đăng ký</Text>
                 </>
               ) : (
                 <>
