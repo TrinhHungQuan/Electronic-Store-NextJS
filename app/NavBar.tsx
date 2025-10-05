@@ -14,7 +14,7 @@ import {
 } from "@radix-ui/themes";
 import Image from "next/image";
 import Link from "next/link";
-import React, { useState } from "react";
+import React, { memo, useState } from "react";
 import { MagnifyingGlassIcon } from "@radix-ui/react-icons";
 import { FaShoppingCart } from "react-icons/fa";
 import { useRouter } from "next/navigation";
@@ -54,7 +54,7 @@ const NavBar = () => {
   );
 };
 
-const AuthStatus = () => {
+const AuthStatus = memo(() => {
   const { status, data: session } = useSession();
   const [open, setOpen] = useState(false);
 
@@ -118,6 +118,6 @@ const AuthStatus = () => {
       </AlertDialog.Root>
     </>
   );
-};
+});
 
 export default NavBar;

@@ -1,5 +1,6 @@
 import { Box, Card, Flex, Grid, Text } from "@radix-ui/themes";
 import Image from "next/image";
+import Link from "next/link";
 import React from "react";
 
 const categories: { label: string; image: string; link: string }[] = [
@@ -51,7 +52,7 @@ const CategoriesMenu = () => {
               key={category.label}
               className="cursor-pointer flex items-center justify-center p-4 w-40 h-40 transition hover:shadow-lg"
             >
-              <a
+              <Link
                 href={category.link}
                 className="w-full h-full flex items-center justify-center"
               >
@@ -75,7 +76,7 @@ const CategoriesMenu = () => {
                     {category.label}
                   </Text>
                 </Flex>
-              </a>
+              </Link>
             </Card>
           ))}
         </Grid>

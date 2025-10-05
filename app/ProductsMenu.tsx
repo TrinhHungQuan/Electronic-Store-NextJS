@@ -38,7 +38,7 @@ const ProductsMenu = ({ title, href, category, products }: Props) => {
                 key={product.id}
                 className="cursor-pointer flex items-center justify-center p-4 w-80 h-72 transition hover:shadow-lg"
               >
-                <a
+                <Link
                   href={`/products/${category}/${product.id}`}
                   className="w-full h-full flex items-center justify-center"
                 >
@@ -76,7 +76,7 @@ const ProductsMenu = ({ title, href, category, products }: Props) => {
                       <Text size="1">Mua Ngay</Text>
                     </Button>
                   </Flex>
-                </a>
+                </Link>
               </Card>
             ))}
           </Grid>
