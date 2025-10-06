@@ -27,7 +27,12 @@ const DeleteProductButton = ({ productId }: { productId: number }) => {
     <>
       <AlertDialog.Root>
         <AlertDialog.Trigger>
-          <Button color="red" disabled={isDeleting}>
+          <Button
+            color="red"
+            disabled={isDeleting}
+            radius="medium"
+            style={{ cursor: "pointer" }}
+          >
             Xoá Sản Phẩm
             {isDeleting && <Spinner />}
           </Button>

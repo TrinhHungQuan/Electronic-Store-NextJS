@@ -36,6 +36,9 @@ const ProductForm = ({ title, product }: Props) => {
     formState: { errors },
   } = useForm<ProductFormData>({
     resolver: zodResolver(productSchema),
+    defaultValues: {
+      images: product?.images?.map((i) => i.url) || [],
+    },
   });
   const [error, setError] = useState("");
   const [isSubmitting, setSubmitting] = useState(false);
@@ -50,8 +53,6 @@ const ProductForm = ({ title, product }: Props) => {
   //         ?.replace(/\.[^/.]+$/, "") || ""
   //     : ""
   // );
-
-  const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
 
   const onSubmit = handleSubmit(async (data) => {
     try {
@@ -80,39 +81,11 @@ const ProductForm = ({ title, product }: Props) => {
 
         <form className="space-y-3" onSubmit={onSubmit}>
           <div className="space-y-3">
-            {/* {(publicId || product?.imageUrl) && (
-              <CldImage
-                src={(publicId || product?.imageUrl) as string}
-                width={270}
-                height={180}
-                alt="A product photo"
-              />
-            )}
-            <CldUploadWidget
-              uploadPreset="asdcaxax"
-              options={{
-                sources: ["local"],
-                multiple: false,
-                maxFiles: 1,
-              }}
-              onSuccess={(result) => {
-                const info = result.info as CloudinaryResult;
-                setPublicId(info.public_id);
-                const imageUrl = `https://res.cloudinary.com/${cloudName}/image/upload/${info.public_id}`;
-                setValue("imageUrl", imageUrl);
-              }}
-            >
-              {({ open }) => (
-                <Button type="button" onClick={() => open()}>
-                  {product?.imageUrl ? "Cập Nhật Ảnh" : "Thêm Ảnh"}
-                </Button>
-              )}
-            </CldUploadWidget> */}
             <div className="flex gap-2 flex-wrap">
               {images.map((img, idx) => (
                 <div key={idx} className="relative">
                   <CldImage
-                    src={img} // now it's a full URL, works fine
+                    src={img}
                     width={150}
                     height={100}
                     alt="Product image"
@@ -139,8 +112,8 @@ const ProductForm = ({ title, product }: Props) => {
                 maxFiles: 5,
               }}
               onSuccess={(result) => {
-                const info = result.info as any; // CloudinaryResult
-                const secureUrl = info.secure_url; // 👈 real URL
+                const info = result.info as any;
+                const secureUrl = info.secure_url;
 
                 setImages((prev) => {
                   const newArr = [...prev, secureUrl];
@@ -150,25 +123,16 @@ const ProductForm = ({ title, product }: Props) => {
               }}
             >
               {({ open }) => (
-                <Button type="button" onClick={() => open()}>
+                <Button
+                  type="button"
+                  onClick={() => open()}
+                  style={{ cursor: "pointer" }}
+                >
                   {product ? "Cập Nhật Ảnh" : "Thêm Ảnh"}
                 </Button>
               )}
             </CldUploadWidget>
           </div>
-
-          {/* <input
-            type="hidden"
-            {...register("imageUrl")}
-            defaultValue={product?.imageUrl ?? ""}
-          />
-          {errors.imageUrl && (
-            <div className="rounded-md bg-red-50 px-2 py-1">
-              <ErrorMessage>{errors.imageUrl.message}</ErrorMessage>
-            </div>
-          )} */}
-
-          <input type="hidden" {...register("images")} value={images} />
           {errors.images && (
             <div className="rounded-md bg-red-50 px-2 py-1">
               {" "}
@@ -178,6 +142,7 @@ const ProductForm = ({ title, product }: Props) => {
             </div>
           )}
 
+          {/* Name Field */}
           <TextField.Root
             placeholder="Tên sản phẩm"
             defaultValue={product?.name}
@@ -189,6 +154,7 @@ const ProductForm = ({ title, product }: Props) => {
             </div>
           )}
 
+          {/* Price Field */}
           <TextField.Root
             placeholder="Giá"
             defaultValue={product?.price}
@@ -203,6 +169,26 @@ const ProductForm = ({ title, product }: Props) => {
             </div>
           )}
 
+          {/* Stock field (Update Only) */}
+          {product && (
+            <>
+              <TextField.Root
+                placeholder="Kho"
+                defaultValue={product?.stock}
+                {...register("stock", {
+                  required: "Stock is required",
+                  valueAsNumber: true,
+                })}
+              ></TextField.Root>
+              {errors.stock && (
+                <div className="rounded-md bg-red-50 px-2 py-1">
+                  <ErrorMessage>{errors.stock.message}</ErrorMessage>
+                </div>
+              )}
+            </>
+          )}
+
+          {/* Category field */}
           <div className="space-y-3">
             <Controller
               name="category"
@@ -223,6 +209,7 @@ const ProductForm = ({ title, product }: Props) => {
             )}
           </div>
 
+          {/* Description field */}
           <TextArea
             placeholder="Mô tả"
             defaultValue={product?.description}
@@ -234,7 +221,8 @@ const ProductForm = ({ title, product }: Props) => {
             </div>
           )}
 
-          <Button disabled={isSubmitting}>
+          {/* Submit button */}
+          <Button disabled={isSubmitting} style={{ cursor: "pointer" }}>
             {product ? "Cập Nhật Sản Phẩm" : "Thêm Sản Phẩm"}{" "}
             {isSubmitting && <Spinner />}
           </Button>
