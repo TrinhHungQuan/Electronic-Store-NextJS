@@ -49,6 +49,8 @@ const MainProductDetails = ({ product, category, href }: Props) => {
     );
   };
 
+  const onStock = product.stock === 0;
+
   return (
     <>
       <Flex align="center" gap="2" mb="4">
@@ -65,6 +67,7 @@ const MainProductDetails = ({ product, category, href }: Props) => {
         className="w-full grid-cols-1 md:grid-cols-2"
         style={{ gridTemplateColumns: "2fr 1fr", alignItems: "start" }}
       >
+        {/* Left Column */}
         <Flex direction="column" gap="4" className="w-full">
           <Card className="w-full">
             <Flex gap="4" className="flex-col">
@@ -136,12 +139,22 @@ const MainProductDetails = ({ product, category, href }: Props) => {
           </Card>
         </Flex>
 
+        {/* Right Column */}
         <Flex className="w-full">
           <Card className="w-full">
-            <Flex direction="column" gap="4">
+            <Flex direction="column" gap="3">
               <Text size="4" className="font-bold">
                 {product.name}
               </Text>
+              {product.stock > 0 ? (
+                <Text size="1" className="font-medium text-green-500">
+                  Còn hàng
+                </Text>
+              ) : (
+                <Text size="1" className="font-medium text-red-500">
+                  Hết Hàng
+                </Text>
+              )}
               <Flex gap="2" align="center">
                 <Text className="font-medium text-sm md:text-[16px]">
                   Giá bán:
@@ -150,12 +163,17 @@ const MainProductDetails = ({ product, category, href }: Props) => {
                   {formatPrice(product.price)} đ
                 </Text>
               </Flex>
-              <Button style={{ height: "45px", cursor: "pointer" }}>
+              <Button
+                style={{ height: "45px", cursor: "pointer" }}
+                color="amber"
+                disabled={onStock}
+              >
                 Thêm Vào Giỏ Hàng
               </Button>
               <Button
                 style={{ height: "45px", cursor: "pointer" }}
-                color="amber"
+                color="blue"
+                disabled={onStock}
               >
                 Mua Ngay
               </Button>
