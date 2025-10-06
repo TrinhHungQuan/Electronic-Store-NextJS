@@ -11,7 +11,11 @@ const WashingMachinePage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList products={products} category="washing_machine" />
+        <ProductList
+          products={products}
+          category="washing_machine"
+          title="Máy Giặt"
+        />
       </FadeInWhenVisible>
     </>
   );

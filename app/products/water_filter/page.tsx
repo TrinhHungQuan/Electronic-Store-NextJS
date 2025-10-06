@@ -13,7 +13,11 @@ const WaterFilterPage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList products={products} category="water_filter" />
+        <ProductList
+          products={products}
+          category="water_filter"
+          title="Máy Lọc Nước"
+        />
       </FadeInWhenVisible>
     </>
   );

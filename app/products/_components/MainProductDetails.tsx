@@ -1,0 +1,170 @@
+"use client";
+
+import { Product, ProductImage } from "@prisma/client";
+import { Button, Card, Flex, Grid, Text } from "@radix-ui/themes";
+import Image from "next/image";
+import Link from "next/link";
+import React, { useState } from "react";
+import {
+  FaChevronLeft,
+  FaChevronRight,
+  FaImage,
+  FaCaretRight,
+} from "react-icons/fa";
+
+const formatPrice = (price: number) => {
+  return new Intl.NumberFormat("vi-VN").format(price);
+};
+
+type ProductWithImages = Product & { images: ProductImage[] };
+
+interface Props {
+  product: ProductWithImages;
+  category: string;
+  href: string;
+}
+
+const MainProductDetails = ({ product, category, href }: Props) => {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const images = product.images || [];
+  const [fade, setFade] = useState(false);
+
+  const handleChangeImage = (newIndex: number) => {
+    setFade(true);
+    setTimeout(() => {
+      setSelectedIndex(newIndex);
+      setFade(false);
+    }, 250);
+  };
+
+  const handlePrev = () => {
+    handleChangeImage(
+      selectedIndex === 0 ? images.length - 1 : selectedIndex - 1
+    );
+  };
+
+  const handleNext = () => {
+    handleChangeImage(
+      selectedIndex === images.length - 1 ? 0 : selectedIndex + 1
+    );
+  };
+
+  return (
+    <>
+      <Flex align="center" gap="2" mb="4">
+        <Link href={href} className="text-zinc-400 text-sm">
+          {category}
+        </Link>
+        <FaCaretRight className="inline w-2 items-center text-zinc-400" />
+        <Text className="text-sm text-zinc-600">{product.name}</Text>
+      </Flex>
+
+      <Grid
+        columns={{ initial: "1", md: "3" }}
+        gap="5"
+        className="w-full grid-cols-1 md:grid-cols-2"
+        style={{ gridTemplateColumns: "2fr 1fr", alignItems: "start" }}
+      >
+        <Flex direction="column" gap="4" className="w-full">
+          <Card className="w-full">
+            <Flex gap="4" className="flex-col">
+              <div className="relative flex items-center justify-center h-80 bg-white rounded-md mb-5 overflow-hidden">
+                {images.length > 0 ? (
+                  <>
+                    <div
+                      className={`relative w-full h-full flex items-center justify-center transition-opacity duration-500 ${
+                        fade ? "opacity-0" : "opacity-100"
+                      }`}
+                    >
+                      <Image
+                        src={images[selectedIndex].url}
+                        alt={product.name}
+                        fill
+                        className="object-contain rounded-md"
+                      />
+                    </div>
+
+                    <button
+                      onClick={handlePrev}
+                      className="absolute left-3 bg-gray-800/40 hover:bg-gray-800/60 text-white p-2 rounded-full"
+                    >
+                      <FaChevronLeft size={20} />
+                    </button>
+                    <button
+                      onClick={handleNext}
+                      className="absolute right-3 bg-gray-800/40 hover:bg-gray-800/60 text-white p-2 rounded-full"
+                    >
+                      <FaChevronRight size={20} />
+                    </button>
+                  </>
+                ) : (
+                  <FaImage className="w-10 h-10 mb-5" />
+                )}
+              </div>
+
+              <div className="flex flex-row items-center justify-center gap-2 overflow-x-auto mt-3 scrollbar-hide">
+                {images.map((img, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => handleChangeImage(idx)}
+                    className={`border rounded-md overflow-hidden flex items-center justify-center bg-white w-20 h-20 transition-all duration-300 ${
+                      selectedIndex === idx
+                        ? "border-blue-500"
+                        : "border-gray-300"
+                    }`}
+                  >
+                    <div className="relative w-full h-full">
+                      <Image
+                        src={img.url}
+                        alt={`Thumbnail ${idx + 1}`}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </Flex>
+          </Card>
+          <Card className="w-full">
+            <Flex direction="column" gap="4">
+              <Text size="5" className="font-medium">
+                Thông tin sản phẩm
+              </Text>
+              <Text size="3">{product.description}</Text>
+            </Flex>
+          </Card>
+        </Flex>
+
+        <Flex className="w-full">
+          <Card className="w-full">
+            <Flex direction="column" gap="4">
+              <Text size="4" className="font-bold">
+                {product.name}
+              </Text>
+              <Flex gap="2" align="center">
+                <Text className="font-medium text-sm md:text-[16px]">
+                  Giá bán:
+                </Text>
+                <Text className="text-red-500 font-bold text-sm md:text-xl">
+                  {formatPrice(product.price)} đ
+                </Text>
+              </Flex>
+              <Button style={{ height: "45px", cursor: "pointer" }}>
+                Thêm Vào Giỏ Hàng
+              </Button>
+              <Button
+                style={{ height: "45px", cursor: "pointer" }}
+                color="amber"
+              >
+                Mua Ngay
+              </Button>
+            </Flex>
+          </Card>
+        </Flex>
+      </Grid>
+    </>
+  );
+};
+
+export default MainProductDetails;

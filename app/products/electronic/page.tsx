@@ -12,7 +12,11 @@ const ElectronicPage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList products={products} category="electronic" />
+        <ProductList
+          products={products}
+          category="electronic"
+          title="Đồ Điện Tử"
+        />
       </FadeInWhenVisible>
     </>
   );

@@ -14,7 +14,11 @@ const AirConditionerPage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList products={products} category="air_conditioner" />
+        <ProductList
+          products={products}
+          category="air_conditioner"
+          title="Máy Lạnh"
+        />
       </FadeInWhenVisible>
     </>
   );

@@ -54,7 +54,7 @@ const ProductDetails = ({ product }: { product: ProductWithImages }) => {
                 key={idx}
                 onClick={() => setSelectedImage(img.url)}
                 className={`border w-25 md:w-full h-25 rounded-md overflow-hidden flex items-center justify-center bg-white
-          ${selectedImage === img.url ? "border-blue-500" : "border-gray-300"}`}
+          ${selectedImage === img.url ? "border-blue-400" : "border-gray-300"}`}
               >
                 <div className="relative w-full h-full">
                   <Image
