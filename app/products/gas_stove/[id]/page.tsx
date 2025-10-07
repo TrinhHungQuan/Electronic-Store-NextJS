@@ -44,11 +44,7 @@ const GasStoveDetailPage = async ({ params }: Props) => {
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>
-          <ProductList
-            category="gas_stove"
-            products={products}
-            title="Sản phẩm tương tự"
-          />
+          <ProductList products={products} title="Sản phẩm tương tự" />
         </FadeInWhenVisible>
       </Flex>
     </>

@@ -12,7 +12,7 @@ const FanPage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList products={products} category="fan" title="Máy Quạt" />
+        <ProductList products={products} title="Máy Quạt" />
       </FadeInWhenVisible>
     </>
   );

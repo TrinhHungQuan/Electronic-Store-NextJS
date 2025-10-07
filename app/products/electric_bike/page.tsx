@@ -12,11 +12,7 @@ const ElectricBikePage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList
-          products={products}
-          category="electric_bike"
-          title="Xe Đạp Điện"
-        />
+        <ProductList products={products} title="Xe Đạp Điện" />
       </FadeInWhenVisible>
     </>
   );

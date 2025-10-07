@@ -12,7 +12,7 @@ const OtherPage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList products={products} category="other" title="Khác" />
+        <ProductList products={products} title="Khác" />
       </FadeInWhenVisible>
     </>
   );

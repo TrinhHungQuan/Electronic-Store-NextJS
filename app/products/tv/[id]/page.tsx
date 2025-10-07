@@ -44,11 +44,7 @@ const TVDetailPage = async ({ params }: Props) => {
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>
-          <ProductList
-            category="tv"
-            products={products}
-            title="Sản phẩm tương tự"
-          />
+          <ProductList products={products} title="Sản phẩm tương tự" />
         </FadeInWhenVisible>
       </Flex>
     </>

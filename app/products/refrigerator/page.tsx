@@ -13,11 +13,7 @@ const RefrigeratorPage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList
-          products={products}
-          category="refrigerator"
-          title="Tủ Lạnh"
-        />
+        <ProductList products={products} title="Tủ Lạnh" />
       </FadeInWhenVisible>
     </>
   );

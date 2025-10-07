@@ -12,7 +12,7 @@ const GasStovePage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList products={products} category="gas_stove" title="Bếp Ga" />
+        <ProductList products={products} title="Bếp Ga" />
       </FadeInWhenVisible>
     </>
   );

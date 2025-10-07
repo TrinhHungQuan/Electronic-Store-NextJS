@@ -44,11 +44,7 @@ const WashingMachineDetailPage = async ({ params }: Props) => {
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>
-          <ProductList
-            category="water_filter"
-            products={products}
-            title="Sản phẩm tương tự"
-          />
+          <ProductList products={products} title="Sản phẩm tương tự" />
         </FadeInWhenVisible>
       </Flex>
     </>

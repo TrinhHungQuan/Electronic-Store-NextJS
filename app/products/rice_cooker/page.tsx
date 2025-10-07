@@ -13,11 +13,7 @@ const RiceCookerPage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList
-          products={products}
-          category="rice_cooker"
-          title="Nồi Cơm Điện"
-        />
+        <ProductList products={products} title="Nồi Cơm Điện" />
       </FadeInWhenVisible>
     </>
   );

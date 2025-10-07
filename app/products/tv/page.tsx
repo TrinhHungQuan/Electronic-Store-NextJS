@@ -15,7 +15,7 @@ const TVPage = async () => {
   return (
     <>
       <FadeInWhenVisible>
-        <ProductList products={products} category="tv" title="TV" />
+        <ProductList products={products} title="TV" />
       </FadeInWhenVisible>
     </>
   );

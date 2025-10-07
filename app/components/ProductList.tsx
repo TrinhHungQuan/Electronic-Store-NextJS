@@ -39,7 +39,9 @@ const ProductList = ({ category, products, title }: Props) => {
                 className="cursor-pointer flex items-center justify-center p-4 w-80 h-72 transition hover:shadow-lg"
               >
                 <Link
-                  href={`/products/${category}/${product.id}`}
+                  href={`/products/${product.category.toLowerCase()}/${
+                    product.id
+                  }`}
                   className="w-full h-full flex items-center justify-center"
                 >
                   <Flex

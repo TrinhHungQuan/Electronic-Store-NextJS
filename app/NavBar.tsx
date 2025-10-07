@@ -24,6 +24,13 @@ import "react-loading-skeleton/dist/skeleton.css";
 
 const NavBar = () => {
   const router = useRouter();
+  const [search, setSearch] = useState("");
+
+  const handleSearch = (e?: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e && e.key !== "Enter") return;
+    if (!search.trim()) return;
+    router.push(`/products/search?query=${encodeURIComponent(search.trim())}`);
+  };
 
   return (
     <nav className="border-b border-zinc-400 mb-5 px-5 py-3">
@@ -33,9 +40,18 @@ const NavBar = () => {
             <Link href="/">
               <Image src="/Logo.png" alt="HQ Logo" height={45} width={200} />
             </Link>
-            <TextField.Root placeholder="Tìm kiếm" className="w-80">
+            <TextField.Root
+              placeholder="Tìm kiếm sản phẩm"
+              className="w-80"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onKeyDown={handleSearch}
+            >
               <TextField.Slot>
-                <MagnifyingGlassIcon />
+                <MagnifyingGlassIcon
+                  className="cursor-pointer"
+                  onClick={() => handleSearch()}
+                />
               </TextField.Slot>
             </TextField.Root>
           </Flex>

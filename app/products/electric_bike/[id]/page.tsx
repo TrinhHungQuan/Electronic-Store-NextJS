@@ -44,11 +44,7 @@ const ElectricBikeDetailPage = async ({ params }: Props) => {
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>
-          <ProductList
-            category="electric_bike"
-            products={products}
-            title="Sản phẩm tương tự"
-          />
+          <ProductList products={products} title="Sản phẩm tương tự" />
         </FadeInWhenVisible>
       </Flex>
     </>
