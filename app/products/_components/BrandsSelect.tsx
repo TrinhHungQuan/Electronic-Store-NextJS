@@ -7,20 +7,6 @@ interface Props {
   onChange?: (brand: Brand) => void;
 }
 
-// AQUA: { label: "Aqua", color: "red" },
-//   SAMSUNG: { label: "Samsung", color: "blue" },
-//   LG: { label: "LG", color: "purple" },
-//   TOSHIBA: { label: "Toshiba", color: "green" },
-//   PANASONIC: { label: "Panasonic", color: "yellow" },
-//   SUNHOUSE: { label: "Sunhouse", color: "pink" },
-//   SONY: { label: "Sony", color: "orange" },
-//   TCL: { label: "TCL", color: "tomato" },
-//   SANAKY: { label: "Sanaky", color: "amber" },
-//   DRACA: { label: "Draca", color: "gray" },
-//   SENKO: { label: "Senko", color: "cyan" },
-//   HITACHI: { label: "Hitachi", color: "lime" },
-//   OTHER: { label: "Other", color: "gray" },
-
 const brands: Record<Brand, { label: string }> = {
   AQUA: { label: "Aqua" },
   SAMSUNG: { label: "Samsung" },

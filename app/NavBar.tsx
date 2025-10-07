@@ -21,6 +21,39 @@ import { useRouter } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
 import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
+import { Brand, Category } from "@prisma/client";
+import { IoMenu } from "react-icons/io5";
+
+const categories: Record<Category, { label: string }> = {
+  REFRIGERATOR: { label: "Tủ lạnh" },
+  AIR_CONDITIONER: { label: "Máy lạnh" },
+  TV: { label: "TV" },
+  WASHING_MACHINE: { label: "Máy giặt" },
+  ELECTRONIC: { label: "Đồ điện tử" },
+  RICE_COOKER: { label: "Nồi cơm điện" },
+  GAS_STOVE: { label: "Bếp ga" },
+  BIKE: { label: "Xe đạp" },
+  ELECTRIC_BIKE: { label: "Xe đạp điện" },
+  WATER_FILTER: { label: "Máy lọc nước" },
+  FAN: { label: "Máy quạt" },
+  OTHER: { label: "Khác" },
+};
+
+const brands: Record<Brand, { label: string }> = {
+  AQUA: { label: "Aqua" },
+  SAMSUNG: { label: "Samsung" },
+  LG: { label: "LG" },
+  TOSHIBA: { label: "Toshiba" },
+  PANASONIC: { label: "Panasonic" },
+  SUNHOUSE: { label: "Sunhouse" },
+  SONY: { label: "Sony" },
+  TCL: { label: "TCL" },
+  SANAKY: { label: "Sanaky" },
+  DRACA: { label: "Draca" },
+  SENKO: { label: "Senko" },
+  HITACHI: { label: "Hitachi" },
+  OTHER: { label: "Khác" },
+};
 
 const NavBar = () => {
   const router = useRouter();
@@ -41,7 +74,7 @@ const NavBar = () => {
               <Image src="/Logo.png" alt="HQ Logo" height={45} width={200} />
             </Link>
             <TextField.Root
-              placeholder="Tìm kiếm sản phẩm"
+              placeholder="Tìm kiếm"
               className="w-80"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -54,7 +87,59 @@ const NavBar = () => {
                 />
               </TextField.Slot>
             </TextField.Root>
+
+            {/* Dropdown for Categories & Brands */}
+            <DropdownMenu.Root>
+              <DropdownMenu.Trigger>
+                <Button
+                  variant="soft"
+                  style={{ cursor: "pointer" }}
+                  color="gray"
+                >
+                  <IoMenu className="inline h-4 w-4" />
+                  Danh Mục / Thương Hiệu
+                </Button>
+              </DropdownMenu.Trigger>
+              <DropdownMenu.Content>
+                {/* Categories */}
+                <DropdownMenu.Sub>
+                  <DropdownMenu.SubTrigger>Danh Mục</DropdownMenu.SubTrigger>
+                  <DropdownMenu.SubContent>
+                    {Object.entries(categories).map(([key, value]) => (
+                      <DropdownMenu.Item
+                        key={key}
+                        onClick={() =>
+                          router.push(`/products/${key.toLowerCase()}`)
+                        }
+                        style={{ cursor: "pointer" }}
+                      >
+                        {value.label}
+                      </DropdownMenu.Item>
+                    ))}
+                  </DropdownMenu.SubContent>
+                </DropdownMenu.Sub>
+
+                {/* Brands */}
+                <DropdownMenu.Sub>
+                  <DropdownMenu.SubTrigger>Thương Hiệu</DropdownMenu.SubTrigger>
+                  <DropdownMenu.SubContent>
+                    {Object.entries(brands).map(([key, value]) => (
+                      <DropdownMenu.Item
+                        key={key}
+                        onClick={() =>
+                          router.push(`/products/${key.toLowerCase()}`)
+                        }
+                        style={{ cursor: "pointer" }}
+                      >
+                        {value.label}
+                      </DropdownMenu.Item>
+                    ))}
+                  </DropdownMenu.SubContent>
+                </DropdownMenu.Sub>
+              </DropdownMenu.Content>
+            </DropdownMenu.Root>
           </Flex>
+
           <Flex gap="5" className="items-center">
             <AuthStatus />
             <FaShoppingCart
