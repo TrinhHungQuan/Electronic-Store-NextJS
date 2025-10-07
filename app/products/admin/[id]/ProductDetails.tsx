@@ -1,5 +1,6 @@
 "use client";
 
+import ProductBrandBadge from "@/app/components/ProductBrandBadge";
 import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
 import { Product, ProductImage } from "@prisma/client";
 import { Card, Flex, Heading, Text } from "@radix-ui/themes";
@@ -35,7 +36,14 @@ const ProductDetails = ({ product }: { product: ProductWithImages }) => {
           )}
 
           <Heading>{product.name}</Heading>
+
           <ProductCategoryBadge category={product.category} />
+
+          <Flex my="2" align="center" gap="2">
+            <Text className="font-bold">Nhãn Hiệu: </Text>
+            <ProductBrandBadge brand={product.brand} />
+          </Flex>
+
           <Flex className="my-2 gap-1 items-center">
             <Text className="font-bold">Giá: </Text>
             <Text>{formatPrice(product.price)} đồng</Text>

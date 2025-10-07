@@ -1,12 +1,13 @@
 import ProductCategoryBadge from "@/app/components/ProductCategoryBadge";
 import { ArrowDownIcon, ArrowUpIcon } from "@radix-ui/react-icons";
-import { Table } from "@radix-ui/themes";
+import { Table, Text } from "@radix-ui/themes";
 import React from "react";
 import { FaImage } from "react-icons/fa";
 import NextLink from "next/link";
 import Image from "next/image";
 import { Category, Product, ProductImage } from "@prisma/client";
 import Link from "@/app/components/Link";
+import ProductBrandBadge from "@/app/components/ProductBrandBadge";
 
 export interface ProductQuery {
   category: Category;
@@ -96,6 +97,9 @@ const ProductTable = async ({ searchParams, products }: Props) => {
             <Table.Cell className="hidden md:table-cell">
               <ProductCategoryBadge category={product.category} />
             </Table.Cell>
+            <Table.Cell className="hidden md:table-cell">
+              <ProductBrandBadge brand={product.brand} />
+            </Table.Cell>
           </Table.Row>
         ))}
       </Table.Body>
@@ -109,6 +113,11 @@ const columns: { label: string; value: keyof Product; className?: string }[] = [
   {
     label: "Phân loại",
     value: "category",
+    className: "hidden md:table-cell",
+  },
+  {
+    label: "Nhãn hiệu",
+    value: "brand",
     className: "hidden md:table-cell",
   },
 ];
