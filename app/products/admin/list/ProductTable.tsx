@@ -5,12 +5,13 @@ import React from "react";
 import { FaImage } from "react-icons/fa";
 import NextLink from "next/link";
 import Image from "next/image";
-import { Category, Product, ProductImage } from "@prisma/client";
+import { Brand, Category, Product, ProductImage } from "@prisma/client";
 import Link from "@/app/components/Link";
 import ProductBrandBadge from "@/app/components/ProductBrandBadge";
 
 export interface ProductQuery {
   category: Category;
+  brand: Brand;
   orderBy: keyof Product;
   direction: "asc" | "desc";
   pageSize: string;

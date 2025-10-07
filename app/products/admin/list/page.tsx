@@ -1,5 +1,5 @@
 import { prisma } from "@/prisma/client";
-import { Category } from "@prisma/client";
+import { Brand, Category } from "@prisma/client";
 import { Flex } from "@radix-ui/themes";
 import ProductAction from "./ProductAction";
 import Pagination from "@/app/components/Pagination";
@@ -14,10 +14,16 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
   const resolvedSearchParams = await searchParams;
 
   const categories = Object.values(Category);
+  const brands = Object.values(Brand);
+
   const category = categories.includes(resolvedSearchParams.category)
     ? resolvedSearchParams.category
     : undefined;
-  const where = { category };
+  const brand = brands.includes(resolvedSearchParams.brand)
+    ? resolvedSearchParams.brand
+    : undefined;
+
+  const where = { category, brand };
 
   const orderBy =
     columnNames.includes(resolvedSearchParams.orderBy) &&
