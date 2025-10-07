@@ -33,6 +33,7 @@ export async function PATCH(
       price: body.price,
       stock: body.stock,
       category: body.category,
+      brand: body.brand,
       images: {
         deleteMany: {},
         create: body.images.map((url: string) => ({ url })),

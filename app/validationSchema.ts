@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CategoryEnum } from "./constants";
+import { BrandEnum, CategoryEnum } from "./constants";
 
 export const productSchema = z.object({
   name: z.string().min(1, "Name is required").max(255, "Name too long"),
@@ -16,6 +16,7 @@ export const productSchema = z.object({
     )
     .optional(),
   category: CategoryEnum,
+  brand: BrandEnum,
   images: z
     .array(z.string().url("Invalid image URL"))
     .min(1, "At least one image is required"),

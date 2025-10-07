@@ -4,7 +4,7 @@ import ErrorMessage from "@/app/components/ErrorMessage";
 import Spinner from "@/app/components/Spinner";
 import { productSchema } from "@/app/validationSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Product, ProductImage, Category } from "@prisma/client";
+import { Product, ProductImage, Category, Brand } from "@prisma/client";
 import { Button, Callout, TextArea, TextField } from "@radix-ui/themes";
 import axios from "axios";
 import { CldImage, CldUploadWidget } from "next-cloudinary";
@@ -13,6 +13,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { z } from "zod";
 import CategoriesSelect from "./CategoriesSelect";
+import BrandsSelect from "./BrandsSelect";
 
 type ProductFormData = z.infer<typeof productSchema>;
 type ProductWithImages = Product & { images: ProductImage[] };
@@ -45,14 +46,6 @@ const ProductForm = ({ title, product }: Props) => {
   const [images, setImages] = useState<string[]>(
     product?.images?.map((i) => i.url) || []
   );
-  // const [publicId, setPublicId] = useState<string>(
-  //   product?.imageUrl
-  //     ? product.imageUrl
-  //         .split("/")
-  //         .pop()
-  //         ?.replace(/\.[^/.]+$/, "") || ""
-  //     : ""
-  // );
 
   const onSubmit = handleSubmit(async (data) => {
     try {
@@ -205,6 +198,27 @@ const ProductForm = ({ title, product }: Props) => {
             {errors.category && (
               <div className="rounded-md bg-red-50 px-2 py-1 mt-3">
                 <ErrorMessage>{errors.category.message}</ErrorMessage>
+              </div>
+            )}
+          </div>
+
+          {/* Category field */}
+          <div className="space-y-3">
+            <Controller
+              name="brand"
+              control={control}
+              defaultValue={product?.brand}
+              rules={{ required: "Brand is required" }}
+              render={({ field }) => (
+                <BrandsSelect
+                  brand={(field.value as Brand) ?? null}
+                  onChange={(val) => setValue("brand", val)}
+                />
+              )}
+            />
+            {errors.brand && (
+              <div className="rounded-md bg-red-50 px-2 py-1 mt-3">
+                <ErrorMessage>{errors.brand.message}</ErrorMessage>
               </div>
             )}
           </div>

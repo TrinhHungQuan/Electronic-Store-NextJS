@@ -14,3 +14,19 @@ export const CategoryEnum = z.enum([
   "FAN",
   "OTHER",
 ]);
+
+export const BrandEnum = z.enum([
+  "AQUA",
+  "SAMSUNG",
+  "LG",
+  "TOSHIBA",
+  "PANASONIC",
+  "SUNHOUSE",
+  "SONY",
+  "TCL",
+  "SANAKY",
+  "DRACA",
+  "SENKO",
+  "HITACHI",
+  "OTHER",
+]);
