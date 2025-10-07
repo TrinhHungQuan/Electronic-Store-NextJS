@@ -38,7 +38,9 @@ const RefrigeratorDetailPage = async ({ params }: Props) => {
           <MainProductDetails
             product={product}
             category="Tủ Lạnh"
-            href="/products/refrigerator"
+            brand={product.brand}
+            categoryHref="/products/refrigerator"
+            brandHref=""
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>

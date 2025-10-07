@@ -38,7 +38,9 @@ const RiceCookerDetailPage = async ({ params }: Props) => {
           <MainProductDetails
             product={product}
             category="Nồi Cơm Điện"
-            href="/products/rice_cooker"
+            brand={product.brand}
+            categoryHref="/products/rice_cooker"
+            brandHref=""
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>

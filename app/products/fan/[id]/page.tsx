@@ -38,7 +38,9 @@ const GasStoveDetailPage = async ({ params }: Props) => {
           <MainProductDetails
             product={product}
             category="Máy Quạt"
-            href="/products/fan"
+            brand={product.brand}
+            brandHref="/products/fan"
+            categoryHref=""
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>

@@ -21,10 +21,18 @@ type ProductWithImages = Product & { images: ProductImage[] };
 interface Props {
   product: ProductWithImages;
   category: string;
-  href: string;
+  brand: string;
+  categoryHref: string;
+  brandHref: string;
 }
 
-const MainProductDetails = ({ product, category, href }: Props) => {
+const MainProductDetails = ({
+  product,
+  category,
+  brand,
+  categoryHref,
+  brandHref,
+}: Props) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const images = product.images || [];
   const [fade, setFade] = useState(false);
@@ -54,8 +62,12 @@ const MainProductDetails = ({ product, category, href }: Props) => {
   return (
     <>
       <Flex align="center" gap="2" mb="4">
-        <Link href={href} className="text-zinc-400 text-sm">
+        <Link href={categoryHref} className="text-zinc-400 text-sm">
           {category}
+        </Link>
+        <FaCaretRight className="inline w-2 items-center text-zinc-400" />
+        <Link href={brandHref} className="text-zinc-400 text-sm">
+          {brand}
         </Link>
         <FaCaretRight className="inline w-2 items-center text-zinc-400" />
         <Text className="text-sm text-zinc-600">{product.name}</Text>
