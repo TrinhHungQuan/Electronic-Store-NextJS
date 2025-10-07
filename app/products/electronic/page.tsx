@@ -1,6 +1,7 @@
 import FadeInWhenVisible from "@/app/components/FadeInWhenVisible";
 import ProductList from "@/app/components/ProductList";
 import { prisma } from "@/prisma/client";
+import { Metadata } from "next";
 import React from "react";
 
 const ElectronicPage = async () => {
@@ -16,6 +17,11 @@ const ElectronicPage = async () => {
       </FadeInWhenVisible>
     </>
   );
+};
+
+export const metadata: Metadata = {
+  title: "Sản phẩm Đồ Điện Tử",
+  description: "Sản phẩm Đồ Điện Tử",
 };
 
 export default ElectronicPage;

@@ -1,6 +1,7 @@
 import FadeInWhenVisible from "@/app/components/FadeInWhenVisible";
 import ProductList from "@/app/components/ProductList";
 import { prisma } from "@/prisma/client";
+import { Metadata } from "next";
 import React from "react";
 
 interface Props {
@@ -32,6 +33,11 @@ const SearchPage = async ({ searchParams }: Props) => {
       </FadeInWhenVisible>
     </>
   );
+};
+
+export const metadata: Metadata = {
+  title: "Tìm kiếm",
+  description: "Tìm kiếm",
 };
 
 export default SearchPage;

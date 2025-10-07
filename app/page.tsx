@@ -3,6 +3,7 @@ import CategoriesMenu from "./CategoriesMenu";
 import ProductsMenu from "./ProductsMenu";
 import { prisma } from "@/prisma/client";
 import FadeInWhenVisible from "./components/FadeInWhenVisible";
+import { Metadata } from "next";
 
 export default async function Home() {
   const refrigeratorProducts = await prisma.product.findMany({
@@ -98,3 +99,8 @@ export default async function Home() {
     </Flex>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Điện máy Hùng Quân",
+  description: "Điện máy Hùng Quân",
+};

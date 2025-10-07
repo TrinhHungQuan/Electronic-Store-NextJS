@@ -1,6 +1,7 @@
 import FadeInWhenVisible from "@/app/components/FadeInWhenVisible";
 import ProductList from "@/app/components/ProductList";
 import { prisma } from "@/prisma/client";
+import { Metadata } from "next";
 import React from "react";
 
 const WaterFilterPage = async () => {
@@ -17,6 +18,11 @@ const WaterFilterPage = async () => {
       </FadeInWhenVisible>
     </>
   );
+};
+
+export const metadata: Metadata = {
+  title: "Sản phẩm Máy Lọc Nước",
+  description: "Sản phẩm Máy Lọc Nước",
 };
 
 export default WaterFilterPage;

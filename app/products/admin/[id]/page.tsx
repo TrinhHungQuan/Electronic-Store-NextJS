@@ -39,4 +39,16 @@ const ProductAdminDetailPage = async ({ params }: Props) => {
   );
 };
 
+export async function generateMetadata({ params }: Props) {
+  const { id } = await params;
+  const product = await prisma.product.findUnique({
+    where: { id: parseInt(id) },
+  });
+
+  return {
+    title: product?.name + " (Admin)",
+    desciption: "Details of issue " + product?.name + " (Admin)",
+  };
+}
+
 export default ProductAdminDetailPage;

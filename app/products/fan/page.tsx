@@ -1,6 +1,7 @@
 import FadeInWhenVisible from "@/app/components/FadeInWhenVisible";
 import ProductList from "@/app/components/ProductList";
 import { prisma } from "@/prisma/client";
+import { Metadata } from "next";
 import React from "react";
 
 const FanPage = async () => {
@@ -16,6 +17,11 @@ const FanPage = async () => {
       </FadeInWhenVisible>
     </>
   );
+};
+
+export const metadata: Metadata = {
+  title: "Sản phẩm Máy Quạt",
+  description: "Sản phẩm Máy Quạt",
 };
 
 export default FanPage;

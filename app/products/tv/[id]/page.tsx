@@ -51,4 +51,16 @@ const TVDetailPage = async ({ params }: Props) => {
   );
 };
 
+export async function generateMetadata({ params }: Props) {
+  const { id } = await params;
+  const product = await prisma.product.findUnique({
+    where: { id: parseInt(id) },
+  });
+
+  return {
+    title: product?.name,
+    desciption: "Details of issue " + product?.name,
+  };
+}
+
 export default TVDetailPage;

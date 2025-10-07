@@ -5,6 +5,7 @@ import ProductAction from "./ProductAction";
 import Pagination from "@/app/components/Pagination";
 import ProductTable, { columnNames, ProductQuery } from "./ProductTable";
 import PageSizeSelect from "@/app/components/PageSizeSelect";
+import { Metadata } from "next";
 
 interface Props {
   searchParams: ProductQuery;
@@ -61,6 +62,11 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
       </Flex>
     </Flex>
   );
+};
+
+export const metadata: Metadata = {
+  title: "Danh sách sản phẩm (Admin)",
+  description: "Danh sách sản phẩm (Admin)",
 };
 
 export default ProductAdminPage;

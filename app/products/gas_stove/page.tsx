@@ -1,6 +1,7 @@
 import FadeInWhenVisible from "@/app/components/FadeInWhenVisible";
 import ProductList from "@/app/components/ProductList";
 import { prisma } from "@/prisma/client";
+import { Metadata } from "next";
 import React from "react";
 
 const GasStovePage = async () => {
@@ -16,6 +17,11 @@ const GasStovePage = async () => {
       </FadeInWhenVisible>
     </>
   );
+};
+
+export const metadata: Metadata = {
+  title: "Sản phẩm Bếp Ga",
+  description: "Sản phẩm Bếp Ga",
 };
 
 export default GasStovePage;
