@@ -33,6 +33,7 @@ const categoryMap: Record<
   BIKE: { label: "Xe đạp", color: "orange" },
   ELECTRIC_BIKE: { label: "Xe đạp điện", color: "tomato" },
   WATER_FILTER: { label: "Máy lọc nước", color: "gray" },
+  FAN: { label: "Máy quạt", color: "purple" },
   OTHER: { label: "Khác", color: "amber" },
 };
 

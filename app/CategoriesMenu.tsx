@@ -38,6 +38,11 @@ const categories: { label: string; image: string; link: string }[] = [
     image: "/May_Loc_Nuoc.jpg",
     link: "/products/water_filter",
   },
+  {
+    label: "Máy quạt",
+    image: "/May_Quat.jpg",
+    link: "/products/fan",
+  },
   { label: "Khác", image: "/Other.jpg", link: "/products/other" },
 ];
 

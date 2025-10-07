@@ -11,5 +11,6 @@ export const CategoryEnum = z.enum([
   "BIKE",
   "ELECTRIC_BIKE",
   "WATER_FILTER",
+  "FAN",
   "OTHER",
 ]);

@@ -16,6 +16,7 @@ const categories: { label: string; value: string }[] = [
   { label: "Xe đạp", value: "BIKE" },
   { label: "Xe đạp điện", value: "ELECTRIC_BIKE" },
   { label: "Máy lọc nước", value: "WATER_FILTER" },
+  { label: "Máy quạt", value: "FAN" },
   { label: "Khác", value: "OTHER" },
 ];
 

@@ -18,6 +18,7 @@ const categories: Record<Category, { label: string }> = {
   BIKE: { label: "Xe đạp" },
   ELECTRIC_BIKE: { label: "Xe đạp điện" },
   WATER_FILTER: { label: "Máy lọc nước" },
+  FAN: { label: "Máy quạt" },
   OTHER: { label: "Khác" },
 };
 

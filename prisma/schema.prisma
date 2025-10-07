@@ -21,6 +21,23 @@ enum Category {
   BIKE
   ELECTRIC_BIKE
   WATER_FILTER
+  FAN
+  OTHER
+}
+
+enum Brand {
+  AQUA
+  SAMSUNG
+  LG
+  TOSHIBA
+  PANASONIC
+  SUNHOUSE
+  SONY
+  TCL
+  SANAKY
+  DRACA
+  SENKO
+  HITACHI
   OTHER
 }
 
@@ -31,6 +48,7 @@ model Product {
   price       Float
   stock       Int      @default(0)
   category    Category
+  brand       Brand    @default(AQUA)
   // imageUrl    String?   @db.VarChar(500)
   images ProductImage[]
   createdAt   DateTime @default(now())
