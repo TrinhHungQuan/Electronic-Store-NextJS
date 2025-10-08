@@ -190,13 +190,13 @@ const AuthStatus = memo(() => {
           {session?.user?.role === "ADMIN" ? (
             <>
               <DropdownMenu.Item
-                className="cursor-pointer"
+                style={{ cursor: "pointer" }}
                 onClick={() => router.push("/products/admin/list")}
               >
                 Quản Lý Sản Phẩm
               </DropdownMenu.Item>
               <DropdownMenu.Item
-                className="cursor-pointer"
+                style={{ cursor: "pointer" }}
                 onClick={() => router.push("/")}
               >
                 Quản Lý Đơn Hàng
@@ -205,7 +205,7 @@ const AuthStatus = memo(() => {
           ) : (
             <>
               <DropdownMenu.Item
-                className="cursor-pointer"
+                style={{ cursor: "pointer" }}
                 onClick={() => router.push("/")}
               >
                 Đơn Hàng Của Tôi
@@ -213,7 +213,7 @@ const AuthStatus = memo(() => {
             </>
           )}
           <DropdownMenu.Item
-            className="cursor-pointer"
+            style={{ cursor: "pointer" }}
             onClick={() => setOpen(true)}
           >
             Đăng Xuất
