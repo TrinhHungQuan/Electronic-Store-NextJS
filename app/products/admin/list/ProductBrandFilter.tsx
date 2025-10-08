@@ -4,20 +4,6 @@ import { Select } from "@radix-ui/themes";
 import { useRouter, useSearchParams } from "next/navigation";
 import React from "react";
 
-// "AQUA",
-//   "SAMSUNG",
-//   "LG",
-//   "TOSHIBA",
-//   "PANASONIC",
-//   "SUNHOUSE",
-//   "SONY",
-//   "TCL",
-//   "SANAKY",
-//   "DRACA",
-//   "SENKO",
-//   "HITACHI",
-//   "OTHER",
-
 const brands: { label: string; value: string }[] = [
   { label: "Tất cả", value: "ALL" },
   { label: "Aqua", value: "AQUA" },
@@ -32,7 +18,7 @@ const brands: { label: string; value: string }[] = [
   { label: "Draca", value: "DRACA" },
   { label: "Senko", value: "SENKO" },
   { label: "Hitachi", value: "HITACHI" },
-  { label: "Khác", value: "OTHER" },
+  { label: "Khác", value: "OTHER_BRAND" },
 ];
 
 const ProductBrandFilter = () => {

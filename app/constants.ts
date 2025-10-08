@@ -28,5 +28,5 @@ export const BrandEnum = z.enum([
   "DRACA",
   "SENKO",
   "HITACHI",
-  "OTHER",
+  "OTHER_BRAND",
 ]);

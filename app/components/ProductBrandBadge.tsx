@@ -37,7 +37,7 @@ const brandMap: Record<
   DRACA: { label: "Draca", color: "gray" },
   SENKO: { label: "Senko", color: "cyan" },
   HITACHI: { label: "Hitachi", color: "lime" },
-  OTHER: { label: "Other", color: "gray" },
+  OTHER_BRAND: { label: "Khác", color: "gray" },
 };
 
 const ProductBrandBadge = ({ brand }: Props) => {

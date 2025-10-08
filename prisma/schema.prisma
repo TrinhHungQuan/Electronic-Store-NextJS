@@ -38,7 +38,7 @@ enum Brand {
   DRACA
   SENKO
   HITACHI
-  OTHER
+  OTHER_BRAND
 }
 
 model Product {

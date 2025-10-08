@@ -52,7 +52,7 @@ const brands: Record<Brand, { label: string }> = {
   DRACA: { label: "Draca" },
   SENKO: { label: "Senko" },
   HITACHI: { label: "Hitachi" },
-  OTHER: { label: "Khác" },
+  OTHER_BRAND: { label: "Khác" },
 };
 
 const NavBar = () => {
