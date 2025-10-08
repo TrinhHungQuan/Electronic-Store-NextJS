@@ -22,17 +22,11 @@ interface Props {
   product: ProductWithImages;
   category: string;
   brand: string;
-  categoryHref: string;
-  brandHref: string;
+  // categoryHref: string;
+  // brandHref: string;
 }
 
-const MainProductDetails = ({
-  product,
-  category,
-  brand,
-  categoryHref,
-  brandHref,
-}: Props) => {
+const MainProductDetails = ({ product, category, brand }: Props) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const images = product.images || [];
   const [fade, setFade] = useState(false);
@@ -62,11 +56,17 @@ const MainProductDetails = ({
   return (
     <>
       <Flex align="center" gap="2" mb="4">
-        <Link href={categoryHref} className="text-zinc-400 text-sm">
+        <Link
+          href={`/products/${product.category.toLocaleLowerCase()}`}
+          className="text-zinc-400 text-sm"
+        >
           {category}
         </Link>
         <FaCaretRight className="inline w-2 items-center text-zinc-400" />
-        <Link href={brandHref} className="text-zinc-400 text-sm">
+        <Link
+          href={`/products/${product.brand.toLocaleLowerCase()}`}
+          className="text-zinc-400 text-sm"
+        >
           {brand}
         </Link>
         <FaCaretRight className="inline w-2 items-center text-zinc-400" />

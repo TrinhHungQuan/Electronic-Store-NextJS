@@ -39,8 +39,8 @@ const ElectronicDetailPage = async ({ params }: Props) => {
             product={product}
             category="Đồ Điện Tử"
             brand={product.brand}
-            categoryHref="/products/electronic"
-            brandHref=""
+            // categoryHref="/products/electronic"
+            // brandHref=""
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>

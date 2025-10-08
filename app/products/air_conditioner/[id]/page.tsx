@@ -39,8 +39,6 @@ const AirConditionerDetailPage = async ({ params }: Props) => {
             product={product}
             category="Máy Lạnh"
             brand={product.brand}
-            categoryHref="/products/air_conditioner"
-            brandHref=""
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>

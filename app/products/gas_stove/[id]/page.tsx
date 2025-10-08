@@ -39,8 +39,8 @@ const GasStoveDetailPage = async ({ params }: Props) => {
             product={product}
             category="Bếp Ga"
             brand={product.brand}
-            categoryHref="/products/gas_stove"
-            brandHref=""
+            // categoryHref="/products/gas_stove"
+            // brandHref=""
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>

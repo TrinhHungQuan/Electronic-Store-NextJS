@@ -39,8 +39,8 @@ const TVDetailPage = async ({ params }: Props) => {
             product={product}
             category="TV"
             brand={product.brand}
-            categoryHref="/products/tv"
-            brandHref=""
+            // categoryHref="/products/tv"
+            // brandHref=""
           />
         </FadeInWhenVisible>
         <FadeInWhenVisible>
