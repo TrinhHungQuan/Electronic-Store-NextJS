@@ -158,6 +158,7 @@ const NavBar = () => {
 const AuthStatus = memo(() => {
   const { status, data: session } = useSession();
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
   if (status === "loading") return <Skeleton width="3rem" />;
   if (status === "unauthenticated")
@@ -186,6 +187,31 @@ const AuthStatus = memo(() => {
               {session?.user?.email} ({session?.user?.name})
             </Text>
           </DropdownMenu.Label>
+          {session?.user?.role === "ADMIN" ? (
+            <>
+              <DropdownMenu.Item
+                className="cursor-pointer"
+                onClick={() => router.push("/products/admin/list")}
+              >
+                Quản Lý Sản Phẩm
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                className="cursor-pointer"
+                onClick={() => router.push("/")}
+              >
+                Quản Lý Đơn Hàng
+              </DropdownMenu.Item>
+            </>
+          ) : (
+            <>
+              <DropdownMenu.Item
+                className="cursor-pointer"
+                onClick={() => router.push("/")}
+              >
+                Đơn Hàng Của Tôi
+              </DropdownMenu.Item>
+            </>
+          )}
           <DropdownMenu.Item
             className="cursor-pointer"
             onClick={() => setOpen(true)}
