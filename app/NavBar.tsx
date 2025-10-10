@@ -228,7 +228,7 @@ const AuthStatus = memo(() => {
           </AlertDialog.Description>
           <Flex mt="4" gap="3" justify="end">
             <AlertDialog.Cancel>
-              <Button variant="soft" color="gray">
+              <Button variant="soft" color="gray" style={{ cursor: "pointer" }}>
                 Huỷ
               </Button>
             </AlertDialog.Cancel>
@@ -236,6 +236,7 @@ const AuthStatus = memo(() => {
               <Button
                 color="red"
                 onClick={() => signOut({ callbackUrl: "/api/auth/signin" })}
+                style={{ cursor: "pointer" }}
               >
                 Đăng Xuất
               </Button>
