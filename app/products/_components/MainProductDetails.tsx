@@ -61,15 +61,31 @@ const MainProductDetails = ({ product, category, brand }: Props) => {
 
   const onStock = product.stock === 0;
 
+  // Add To Cart Button
   const handleAddToCart = async () => {
     if (status === "unauthenticated") {
       router.push("/api/auth/signin");
       return;
     }
-
     try {
       await axios.post("/api/cart", { productId: product.id, quantity: 1 });
       refreshCart();
+      toast.success("🎉 Đã thêm sản phẩm vào giỏ hàng!");
+    } catch (error) {
+      toast.error("❌ Thêm sản phẩm thất bại. Vui lòng thử lại!");
+    }
+  };
+
+  // Buy Now Button
+  const handleBuyNow = async () => {
+    if (status === "unauthenticated") {
+      router.push("/api/auth/signin");
+      return;
+    }
+    try {
+      await axios.post("/api/cart", { productId: product.id, quantity: 1 });
+      refreshCart();
+      router.push("/cart");
       toast.success("🎉 Đã thêm sản phẩm vào giỏ hàng!");
     } catch (error) {
       toast.error("❌ Thêm sản phẩm thất bại. Vui lòng thử lại!");
@@ -210,6 +226,7 @@ const MainProductDetails = ({ product, category, brand }: Props) => {
                 style={{ height: "45px", cursor: "pointer" }}
                 color="blue"
                 disabled={onStock}
+                onClick={handleBuyNow}
               >
                 Mua Ngay
               </Button>
