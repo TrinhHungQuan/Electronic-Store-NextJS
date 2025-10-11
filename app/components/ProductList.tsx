@@ -8,12 +8,11 @@ import { FaImage } from "react-icons/fa";
 type ProductWithImages = Product & { images: ProductImage[] };
 
 interface Props {
-  category: string;
   products: ProductWithImages[];
   title?: string;
 }
 
-const ProductList = ({ category, products, title }: Props) => {
+const ProductList = ({ products, title }: Props) => {
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("vi-VN").format(price);
   };

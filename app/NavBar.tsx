@@ -23,6 +23,7 @@ import Skeleton from "react-loading-skeleton";
 import "react-loading-skeleton/dist/skeleton.css";
 import { Brand, Category } from "@prisma/client";
 import { IoMenu } from "react-icons/io5";
+import { useCart } from "./context/CartContext";
 
 const categories: Record<Category, { label: string }> = {
   REFRIGERATOR: { label: "Tủ lạnh" },
@@ -58,6 +59,7 @@ const brands: Record<Brand, { label: string }> = {
 const NavBar = () => {
   const router = useRouter();
   const [search, setSearch] = useState("");
+  const { cartCount } = useCart();
 
   const handleSearch = (e?: React.KeyboardEvent<HTMLInputElement>) => {
     if (e && e.key !== "Enter") return;
@@ -142,12 +144,17 @@ const NavBar = () => {
 
           <Flex gap="5" className="items-center">
             <AuthStatus />
-            <FaShoppingCart
-              className="w-6 h-6 cursor-pointer"
-              onClick={() => {
-                router.push("");
-              }}
-            />
+            <div
+              className="relative cursor-pointer"
+              onClick={() => router.push("/cart")}
+            >
+              <FaShoppingCart className="w-6 h-6" />
+              {cartCount > 0 && (
+                <span className="absolute top-3 -right-2 bg-gray-300 text-black rounded-full text-xs font-medium w-4 h-4 flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </div>
           </Flex>
         </Flex>
       </Container>

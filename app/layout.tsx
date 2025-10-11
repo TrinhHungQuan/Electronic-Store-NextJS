@@ -6,6 +6,8 @@ import { Container, Theme } from "@radix-ui/themes";
 import NavBar from "./NavBar";
 import Footer from "./Footer";
 import AuthProvider from "./auth/Provider";
+import { CartProvider } from "./context/CartContext";
+import { Toaster } from "sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,13 +33,18 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable}`}>
         <AuthProvider>
-          <Theme accentColor="blue" radius="full">
-            <NavBar />
-            <main className="p-5">
-              <Container>{children}</Container>
-            </main>
-            <Footer />
-          </Theme>
+          <CartProvider>
+            <Theme accentColor="blue" radius="full">
+              <NavBar />
+              <main className="p-5">
+                <Container>
+                  {children}
+                  <Toaster richColors position="bottom-right" />
+                </Container>
+              </main>
+              <Footer />
+            </Theme>
+          </CartProvider>
         </AuthProvider>
       </body>
     </html>

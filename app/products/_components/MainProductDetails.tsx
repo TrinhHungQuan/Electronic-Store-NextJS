@@ -1,9 +1,13 @@
 "use client";
 
+import { useCart } from "@/app/context/CartContext";
 import { Product, ProductImage } from "@prisma/client";
 import { Button, Card, Flex, Grid, Text } from "@radix-ui/themes";
+import axios from "axios";
+import { useSession } from "next-auth/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import {
   FaChevronLeft,
@@ -11,6 +15,7 @@ import {
   FaImage,
   FaCaretRight,
 } from "react-icons/fa";
+import { toast } from "sonner";
 
 const formatPrice = (price: number) => {
   return new Intl.NumberFormat("vi-VN").format(price);
@@ -30,6 +35,9 @@ const MainProductDetails = ({ product, category, brand }: Props) => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const images = product.images || [];
   const [fade, setFade] = useState(false);
+  const { data: session, status } = useSession();
+  const router = useRouter();
+  const { refreshCart } = useCart();
 
   const handleChangeImage = (newIndex: number) => {
     setFade(true);
@@ -52,6 +60,21 @@ const MainProductDetails = ({ product, category, brand }: Props) => {
   };
 
   const onStock = product.stock === 0;
+
+  const handleAddToCart = async () => {
+    if (status === "unauthenticated") {
+      router.push("/api/auth/signin");
+      return;
+    }
+
+    try {
+      await axios.post("/api/cart", { productId: product.id, quantity: 1 });
+      refreshCart();
+      toast.success("🎉 Đã thêm sản phẩm vào giỏ hàng!");
+    } catch (error) {
+      toast.error("❌ Thêm sản phẩm thất bại. Vui lòng thử lại!");
+    }
+  };
 
   return (
     <>
@@ -179,6 +202,7 @@ const MainProductDetails = ({ product, category, brand }: Props) => {
                 style={{ height: "45px", cursor: "pointer" }}
                 color="amber"
                 disabled={onStock}
+                onClick={handleAddToCart}
               >
                 Thêm Vào Giỏ Hàng
               </Button>
