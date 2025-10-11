@@ -60,6 +60,7 @@ const NavBar = () => {
   const router = useRouter();
   const [search, setSearch] = useState("");
   const { cartCount } = useCart();
+  const { status, data: session } = useSession();
 
   const handleSearch = (e?: React.KeyboardEvent<HTMLInputElement>) => {
     if (e && e.key !== "Enter") return;
@@ -144,17 +145,20 @@ const NavBar = () => {
 
           <Flex gap="5" className="items-center">
             <AuthStatus />
-            <div
-              className="relative cursor-pointer"
-              onClick={() => router.push("/cart")}
-            >
-              <FaShoppingCart className="w-6 h-6" />
-              {cartCount > 0 && (
-                <span className="absolute top-3 -right-2 bg-gray-300 text-black rounded-full text-xs font-medium w-4 h-4 flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </div>
+            {(session?.user?.role === "USER" ||
+              status === "unauthenticated") && (
+              <div
+                className="relative cursor-pointer"
+                onClick={() => router.push("/cart")}
+              >
+                <FaShoppingCart className="w-6 h-6" />
+                {cartCount > 0 && (
+                  <span className="absolute top-3 -right-2 bg-gray-300 text-black rounded-full text-xs font-medium w-4 h-4 flex items-center justify-center">
+                    {cartCount}
+                  </span>
+                )}
+              </div>
+            )}
           </Flex>
         </Flex>
       </Container>

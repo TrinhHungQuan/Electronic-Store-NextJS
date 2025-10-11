@@ -17,13 +17,18 @@ export async function middleware(req: NextRequest) {
     }
   }
 
-  if (
-    pathname.startsWith("/order") ||
-    pathname.startsWith("/cart") ||
-    pathname.startsWith("/checkout")
-  ) {
+  if (pathname.startsWith("/order") || pathname.startsWith("/checkout")) {
     if (!token) {
       return NextResponse.redirect(new URL("/api/auth/signin", req.url));
+    }
+  }
+
+  if (pathname.startsWith("/cart")) {
+    if (!token) {
+      return NextResponse.redirect(new URL("/api/auth/signin", req.url));
+    }
+    if (token.role !== "USER") {
+      return NextResponse.redirect(new URL("/", req.url));
     }
   }
 
