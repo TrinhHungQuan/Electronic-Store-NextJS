@@ -204,6 +204,7 @@ const CartPageClient = () => {
                 color: "white",
                 cursor: "pointer",
               }}
+              onClick={() => router.push("/checkout")}
             >
               Thanh Toán
             </Button>

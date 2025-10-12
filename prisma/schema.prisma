@@ -52,6 +52,7 @@ model Product {
   // imageUrl    String?   @db.VarChar(500)
   images      ProductImage[]
   cartItems   CartItem[]
+  orderItems  OrderItem[]
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
 }
@@ -109,6 +110,7 @@ model User {
   accounts       Account[]
   sessions       Session[]
   cart           Cart?
+  order          Order[]
 
   @@map("users")
 }
@@ -140,4 +142,37 @@ model CartItem {
   cart      Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
 
   @@unique([cartId, productId])
+}
+
+model Order {
+  id            Int         @id @default(autoincrement())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  total         Float
+  status        OrderStatus @default(PENDING)
+  fullname      String?     @db.VarChar(255)
+  address       String?     @db.VarChar(255)
+  phone         String?     @db.VarChar(20)
+  paymentMethod String?     @db.VarChar(50)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  orderItems    OrderItem[]
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId Int
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  quantity  Int
+  price     Float
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  SHIPPED
+  DELIVERED
+  CANCELLED
 }
