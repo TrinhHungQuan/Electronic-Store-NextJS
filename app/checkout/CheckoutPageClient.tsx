@@ -5,6 +5,7 @@ import {
   Card,
   Flex,
   RadioGroup,
+  Separator,
   Text,
   TextField,
 } from "@radix-ui/themes";
@@ -186,7 +187,7 @@ const CheckoutPageClient = () => {
             className="h-full min-h-[350px]"
           >
             <Text size="4" weight="bold" mb="2" align="center">
-              Tóm Tắt Đơn Hàng
+              Đơn Hàng
             </Text>
 
             <div className="flex-1">
@@ -196,39 +197,45 @@ const CheckoutPageClient = () => {
                 </Text>
               ) : (
                 <div className="space-y-3">
-                  {items.map((item) => (
-                    <Flex
-                      key={item.id}
-                      justify="between"
-                      align="center"
-                      className="pb-2"
-                    >
-                      <Flex align="center" gap="3">
-                        {item.product.images &&
-                        item.product.images.length > 0 ? (
-                          <Image
-                            src={item.product.images[0].url}
-                            alt={item.product.name}
-                            width={60}
-                            height={60}
-                            className="object-contain"
-                          />
-                        ) : (
-                          <FaImage className="w-20 h-10" />
-                        )}
-                        <Flex direction="column">
-                          <Text size="3" weight="medium">
-                            {item.product.name}
-                          </Text>
-                          <Text size="1" weight="light" color="gray">
-                            {formatPrice(item.product.price)}đ x {item.quantity}
-                          </Text>
+                  {items.map((item, index) => (
+                    <div key={item.id}>
+                      <Flex
+                        key={item.id}
+                        justify="between"
+                        align="center"
+                        className="pb-2"
+                      >
+                        <Flex align="center" gap="3">
+                          {item.product.images &&
+                          item.product.images.length > 0 ? (
+                            <Image
+                              src={item.product.images[0].url}
+                              alt={item.product.name}
+                              width={60}
+                              height={60}
+                              className="object-contain"
+                            />
+                          ) : (
+                            <FaImage className="w-20 h-10" />
+                          )}
+                          <Flex direction="column">
+                            <Text size="3" weight="medium">
+                              {item.product.name}
+                            </Text>
+                            <Text size="1" weight="light" color="gray">
+                              {formatPrice(item.product.price)}đ x{" "}
+                              {item.quantity}
+                            </Text>
+                          </Flex>
                         </Flex>
+                        <Text size="2">
+                          {formatPrice(item.product.price * item.quantity)}đ
+                        </Text>
                       </Flex>
-                      <Text size="2">
-                        {formatPrice(item.product.price * item.quantity)}đ
-                      </Text>
-                    </Flex>
+                      {index !== items.length - 1 && (
+                        <Separator my="2" size="4" />
+                      )}
+                    </div>
                   ))}
                 </div>
               )}
