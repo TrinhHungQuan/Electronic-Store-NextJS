@@ -54,7 +54,7 @@ const OrderPageClient = async () => {
           );
           return (
             <Card key={order.id} className="p-4">
-              <Link href={`/orders/${order.id}`} className="block">
+              <Link href={`/order/${order.id}`} className="block">
                 <Flex justify="between">
                   <Text size="1" color="gray">
                     Ngày đặt:{" "}
