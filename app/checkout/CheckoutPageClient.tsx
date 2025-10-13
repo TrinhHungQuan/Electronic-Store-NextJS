@@ -15,6 +15,7 @@ import React, { useEffect, useState } from "react";
 import { toast } from "sonner";
 import Image from "next/image";
 import { FaImage } from "react-icons/fa";
+import { useCart } from "../context/CartContext";
 
 interface CartItem {
   id: number;
@@ -35,6 +36,7 @@ const CheckoutPageClient = () => {
   const [paymentMethod, setPaymentMethod] = useState("");
   const [address, setAddress] = useState("");
   const router = useRouter();
+  const { refreshCart } = useCart();
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("vi-VN").format(price);
@@ -77,6 +79,7 @@ const CheckoutPageClient = () => {
       });
 
       toast.success("Đặt hàng thành công!");
+      refreshCart();
       router.push("/success");
     } catch (error) {
       console.error(error);

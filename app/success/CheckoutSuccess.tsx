@@ -30,7 +30,7 @@ const CheckoutSuccess = () => {
             Quay Về Trang Chủ
           </Button>
           <Button
-            onClick={() => router.push("/orders")}
+            onClick={() => router.push("/order")}
             style={{
               backgroundColor: "black",
               color: "white",

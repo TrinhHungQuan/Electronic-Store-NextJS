@@ -208,7 +208,7 @@ const AuthStatus = memo(() => {
               </DropdownMenu.Item>
               <DropdownMenu.Item
                 style={{ cursor: "pointer" }}
-                onClick={() => router.push("/")}
+                onClick={() => router.push("/order/admin")}
               >
                 Quản Lý Đơn Hàng
               </DropdownMenu.Item>
@@ -217,7 +217,7 @@ const AuthStatus = memo(() => {
             <>
               <DropdownMenu.Item
                 style={{ cursor: "pointer" }}
-                onClick={() => router.push("/")}
+                onClick={() => router.push("/order")}
               >
                 Đơn Hàng Của Tôi
               </DropdownMenu.Item>

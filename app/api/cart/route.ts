@@ -1,6 +1,5 @@
 import authOptions from "@/app/auth/AuthOptions";
 import { prisma } from "@/prisma/client";
-import { error } from "console";
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
 
