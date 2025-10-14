@@ -1,10 +1,28 @@
 "use client";
 
-import { Order, OrderItem, Product, ProductImage } from "@prisma/client";
-import { AlertDialog, Button, Card, Flex, Text } from "@radix-ui/themes";
+import {
+  Order,
+  OrderItem,
+  OrderStatus,
+  Product,
+  ProductImage,
+} from "@prisma/client";
+import {
+  AlertDialog,
+  Button,
+  Card,
+  Flex,
+  Separator,
+  Text,
+} from "@radix-ui/themes";
 import Image from "next/image";
 import { useState } from "react";
 import { FaImage } from "react-icons/fa";
+import { GoPackage } from "react-icons/go";
+import { BsCashCoin } from "react-icons/bs";
+import { TbTruckDelivery } from "react-icons/tb";
+import { IoIosCheckmarkCircleOutline } from "react-icons/io";
+import OrderStatusTracker from "./OrderStatusTracker";
 
 export interface OrderWithRelations extends Order {
   orderItems: (OrderItem & {
@@ -43,6 +61,172 @@ const OrderDetail = ({ order }: Props) => {
               Ngày đặt: {new Date(order.createdAt).toLocaleDateString("vi-VN")}
             </Text>
           </Flex>
+
+          {/* Order Status
+          {order.status === "PENDING" && (
+            <Flex gap="5" align="center" justify="center" mb="5">
+              <Flex direction="column" gap="1" align="center">
+                <GoPackage size="30" color="green" />
+                <Text size="2" weight="medium" color="green">
+                  Đang Xử Lý
+                </Text>
+              </Flex>
+
+              <Separator my="2" size="3" />
+
+              {order.paymentMethod === "Bank" && (
+                <Flex direction="column" align="center" gap="1">
+                  <BsCashCoin size="30" />
+                  <Text size="2" weight="medium">
+                    Đã Thanh Toán
+                  </Text>
+                </Flex>
+              )}
+
+              <Separator my="2" size="3" />
+
+              <Flex direction="column" gap="1" align="center">
+                <TbTruckDelivery size="30" />
+                <Text size="2" weight="medium">
+                  Đã vận chuyển
+                </Text>
+              </Flex>
+
+              <Separator my="2" size="3" />
+
+              <Flex direction="column" gap="1" align="center">
+                <IoIosCheckmarkCircleOutline size="30" />
+                <Text size="2" weight="medium">
+                  Đã giao
+                </Text>
+              </Flex>
+            </Flex>
+          )}
+
+          {order.status === "PAID" && (
+            <Flex gap="5" align="center" justify="center" mb="5">
+              <Flex direction="column" gap="1" align="center">
+                <GoPackage size="30" color="green" />
+                <Text size="2" weight="medium" color="green">
+                  Đang Xử Lý
+                </Text>
+              </Flex>
+
+              <Separator my="2" size="3" color="green" />
+
+              {order.paymentMethod === "Bank" && (
+                <Flex direction="column" align="center" gap="1">
+                  <BsCashCoin size="30" color="green" />
+                  <Text size="2" weight="medium" color="green">
+                    Đã Thanh Toán
+                  </Text>
+                </Flex>
+              )}
+
+              <Separator my="2" size="3" />
+
+              <Flex direction="column" gap="1" align="center">
+                <TbTruckDelivery size="30" />
+                <Text size="2" weight="medium">
+                  Đã vận chuyển
+                </Text>
+              </Flex>
+
+              <Separator my="2" size="3" />
+
+              <Flex direction="column" gap="1" align="center">
+                <IoIosCheckmarkCircleOutline size="30" />
+                <Text size="2" weight="medium">
+                  Đã giao
+                </Text>
+              </Flex>
+            </Flex>
+          )}
+
+          {order.status === "SHIPPED" && (
+            <Flex gap="5" align="center" justify="center" mb="5">
+              <Flex direction="column" gap="1" align="center">
+                <GoPackage size="30" color="green" />
+                <Text size="2" weight="medium" color="green">
+                  Đang Xử Lý
+                </Text>
+              </Flex>
+
+              <Separator my="2" size="3" color="green" />
+
+              {order.paymentMethod === "Bank" && (
+                <Flex direction="column" align="center" gap="1">
+                  <BsCashCoin size="30" color="green" />
+                  <Text size="2" weight="medium" color="green">
+                    Đã Thanh Toán
+                  </Text>
+                </Flex>
+              )}
+
+              <Separator my="2" size="3" color="green" />
+
+              <Flex direction="column" gap="1" align="center">
+                <TbTruckDelivery size="30" color="green" />
+                <Text size="2" weight="medium" color="green">
+                  Đã vận chuyển
+                </Text>
+              </Flex>
+
+              <Separator my="2" size="3" />
+
+              <Flex direction="column" gap="1" align="center">
+                <IoIosCheckmarkCircleOutline size="30" />
+                <Text size="2" weight="medium">
+                  Đã giao
+                </Text>
+              </Flex>
+            </Flex>
+          )}
+
+          {order.status === "DELIVERED" && (
+            <Flex gap="5" align="center" justify="center" mb="5">
+              <Flex direction="column" gap="1" align="center">
+                <GoPackage size="30" color="green" />
+                <Text size="2" weight="medium" color="green">
+                  Đang Xử Lý
+                </Text>
+              </Flex>
+
+              <Separator my="2" size="3" color="green" />
+
+              {order.paymentMethod === "Bank" && (
+                <Flex direction="column" align="center" gap="1">
+                  <BsCashCoin size="30" color="green" />
+                  <Text size="2" weight="medium" color="green">
+                    Đã Thanh Toán
+                  </Text>
+                </Flex>
+              )}
+
+              <Separator my="2" size="3" color="green" />
+
+              <Flex direction="column" gap="1" align="center">
+                <TbTruckDelivery size="30" color="green" />
+                <Text size="2" weight="medium" color="green">
+                  Đã vận chuyển
+                </Text>
+              </Flex>
+
+              <Separator my="2" size="3" color="green" />
+
+              <Flex direction="column" gap="1" align="center">
+                <IoIosCheckmarkCircleOutline size="30" color="green" />
+                <Text size="2" weight="medium" color="green">
+                  Đã giao
+                </Text>
+              </Flex>
+            </Flex>
+          )} */}
+
+          <OrderStatusTracker
+            status={order.status}
+            paymentMethod={order.paymentMethod}
+          />
 
           <Flex gap="4" wrap="wrap" className="mt-2" direction="column">
             {order.orderItems.map((item) => (
