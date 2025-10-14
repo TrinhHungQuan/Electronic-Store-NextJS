@@ -4,7 +4,7 @@ import { prisma } from "@/prisma/client";
 import { Metadata } from "next";
 import React from "react";
 
-const AirConditionerPage = async () => {
+const SonyPage = async () => {
   const products = await prisma.product.findMany({
     where: {
       brand: "SONY",
@@ -26,4 +26,4 @@ export const metadata: Metadata = {
   description: "Sản phẩm Sony",
 };
 
-export default AirConditionerPage;
+export default SonyPage;

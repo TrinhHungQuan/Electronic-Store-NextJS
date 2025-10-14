@@ -183,6 +183,45 @@ const OrderStatusTracker = ({ status, paymentMethod }: Props) => {
       {status === "CANCELLED" && (
         <Flex gap="5" align="center" justify="center" mb="5">
           <Flex direction="column" gap="1" align="center">
+            <GoPackage size="30" />
+            <Text size="2" weight="medium">
+              Đang Xử Lý
+            </Text>
+          </Flex>
+
+          <Separator my="2" size="3" />
+
+          {paymentMethod === "Bank" && (
+            <>
+              <Flex direction="column" align="center" gap="1">
+                <BsCashCoin size="30" />
+                <Text size="2" weight="medium">
+                  Đã Thanh Toán
+                </Text>
+              </Flex>
+              <Separator my="2" size="3" />
+            </>
+          )}
+
+          <Flex direction="column" gap="1" align="center">
+            <TbTruckDelivery size="30" />
+            <Text size="2" weight="medium">
+              Đã vận chuyển
+            </Text>
+          </Flex>
+
+          <Separator my="2" size="3" />
+
+          <Flex direction="column" gap="1" align="center">
+            <IoIosCheckmarkCircleOutline size="30" />
+            <Text size="2" weight="medium">
+              Đã giao
+            </Text>
+          </Flex>
+
+          <Separator my="2" size="3" />
+
+          <Flex direction="column" gap="1" align="center">
             <MdCancel size="30" color="red" />
             <Text size="2" weight="medium" color="red">
               Đã huỷ

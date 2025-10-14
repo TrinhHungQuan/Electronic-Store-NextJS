@@ -23,6 +23,9 @@ import { BsCashCoin } from "react-icons/bs";
 import { TbTruckDelivery } from "react-icons/tb";
 import { IoIosCheckmarkCircleOutline } from "react-icons/io";
 import OrderStatusTracker from "./OrderStatusTracker";
+import axios from "axios";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export interface OrderWithRelations extends Order {
   orderItems: (OrderItem & {
@@ -37,6 +40,11 @@ interface Props {
 }
 
 const OrderDetail = ({ order }: Props) => {
+  const [open, setOpen] = useState(false);
+  const [currentStatus, setCurrentStatus] = useState(order.status);
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("vi-VN").format(price);
   };
@@ -47,7 +55,20 @@ const OrderDetail = ({ order }: Props) => {
     order.status === "DELIVERED" ||
     order.status === "PAID";
 
-  const [open, setOpen] = useState(false);
+  const handleCancel = async () => {
+    try {
+      setIsLoading(true);
+      await axios.patch(`/api/order/${order.id}`, { status: "CANCELLED" });
+      setCurrentStatus("CANCELLED");
+      router.refresh();
+      toast.success("Đơn hàng đã được huỷ!");
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsLoading(false);
+      setOpen(false);
+    }
+  };
 
   return (
     <>
@@ -61,167 +82,6 @@ const OrderDetail = ({ order }: Props) => {
               Ngày đặt: {new Date(order.createdAt).toLocaleDateString("vi-VN")}
             </Text>
           </Flex>
-
-          {/* Order Status
-          {order.status === "PENDING" && (
-            <Flex gap="5" align="center" justify="center" mb="5">
-              <Flex direction="column" gap="1" align="center">
-                <GoPackage size="30" color="green" />
-                <Text size="2" weight="medium" color="green">
-                  Đang Xử Lý
-                </Text>
-              </Flex>
-
-              <Separator my="2" size="3" />
-
-              {order.paymentMethod === "Bank" && (
-                <Flex direction="column" align="center" gap="1">
-                  <BsCashCoin size="30" />
-                  <Text size="2" weight="medium">
-                    Đã Thanh Toán
-                  </Text>
-                </Flex>
-              )}
-
-              <Separator my="2" size="3" />
-
-              <Flex direction="column" gap="1" align="center">
-                <TbTruckDelivery size="30" />
-                <Text size="2" weight="medium">
-                  Đã vận chuyển
-                </Text>
-              </Flex>
-
-              <Separator my="2" size="3" />
-
-              <Flex direction="column" gap="1" align="center">
-                <IoIosCheckmarkCircleOutline size="30" />
-                <Text size="2" weight="medium">
-                  Đã giao
-                </Text>
-              </Flex>
-            </Flex>
-          )}
-
-          {order.status === "PAID" && (
-            <Flex gap="5" align="center" justify="center" mb="5">
-              <Flex direction="column" gap="1" align="center">
-                <GoPackage size="30" color="green" />
-                <Text size="2" weight="medium" color="green">
-                  Đang Xử Lý
-                </Text>
-              </Flex>
-
-              <Separator my="2" size="3" color="green" />
-
-              {order.paymentMethod === "Bank" && (
-                <Flex direction="column" align="center" gap="1">
-                  <BsCashCoin size="30" color="green" />
-                  <Text size="2" weight="medium" color="green">
-                    Đã Thanh Toán
-                  </Text>
-                </Flex>
-              )}
-
-              <Separator my="2" size="3" />
-
-              <Flex direction="column" gap="1" align="center">
-                <TbTruckDelivery size="30" />
-                <Text size="2" weight="medium">
-                  Đã vận chuyển
-                </Text>
-              </Flex>
-
-              <Separator my="2" size="3" />
-
-              <Flex direction="column" gap="1" align="center">
-                <IoIosCheckmarkCircleOutline size="30" />
-                <Text size="2" weight="medium">
-                  Đã giao
-                </Text>
-              </Flex>
-            </Flex>
-          )}
-
-          {order.status === "SHIPPED" && (
-            <Flex gap="5" align="center" justify="center" mb="5">
-              <Flex direction="column" gap="1" align="center">
-                <GoPackage size="30" color="green" />
-                <Text size="2" weight="medium" color="green">
-                  Đang Xử Lý
-                </Text>
-              </Flex>
-
-              <Separator my="2" size="3" color="green" />
-
-              {order.paymentMethod === "Bank" && (
-                <Flex direction="column" align="center" gap="1">
-                  <BsCashCoin size="30" color="green" />
-                  <Text size="2" weight="medium" color="green">
-                    Đã Thanh Toán
-                  </Text>
-                </Flex>
-              )}
-
-              <Separator my="2" size="3" color="green" />
-
-              <Flex direction="column" gap="1" align="center">
-                <TbTruckDelivery size="30" color="green" />
-                <Text size="2" weight="medium" color="green">
-                  Đã vận chuyển
-                </Text>
-              </Flex>
-
-              <Separator my="2" size="3" />
-
-              <Flex direction="column" gap="1" align="center">
-                <IoIosCheckmarkCircleOutline size="30" />
-                <Text size="2" weight="medium">
-                  Đã giao
-                </Text>
-              </Flex>
-            </Flex>
-          )}
-
-          {order.status === "DELIVERED" && (
-            <Flex gap="5" align="center" justify="center" mb="5">
-              <Flex direction="column" gap="1" align="center">
-                <GoPackage size="30" color="green" />
-                <Text size="2" weight="medium" color="green">
-                  Đang Xử Lý
-                </Text>
-              </Flex>
-
-              <Separator my="2" size="3" color="green" />
-
-              {order.paymentMethod === "Bank" && (
-                <Flex direction="column" align="center" gap="1">
-                  <BsCashCoin size="30" color="green" />
-                  <Text size="2" weight="medium" color="green">
-                    Đã Thanh Toán
-                  </Text>
-                </Flex>
-              )}
-
-              <Separator my="2" size="3" color="green" />
-
-              <Flex direction="column" gap="1" align="center">
-                <TbTruckDelivery size="30" color="green" />
-                <Text size="2" weight="medium" color="green">
-                  Đã vận chuyển
-                </Text>
-              </Flex>
-
-              <Separator my="2" size="3" color="green" />
-
-              <Flex direction="column" gap="1" align="center">
-                <IoIosCheckmarkCircleOutline size="30" color="green" />
-                <Text size="2" weight="medium" color="green">
-                  Đã giao
-                </Text>
-              </Flex>
-            </Flex>
-          )} */}
 
           <OrderStatusTracker
             status={order.status}
@@ -265,10 +125,14 @@ const OrderDetail = ({ order }: Props) => {
             <Button
               onClick={() => setOpen(true)}
               color="gray"
-              disabled={isDisable}
+              disabled={isDisable || isLoading || currentStatus === "CANCELLED"}
               style={{ cursor: "pointer" }}
             >
-              Huỷ Đơn Hàng
+              {isLoading
+                ? "Đang huỷ..."
+                : currentStatus === "CANCELLED"
+                ? "Đã Huỷ"
+                : "Huỷ Đơn Hàng"}
             </Button>
           </Flex>
         </Flex>
@@ -290,10 +154,11 @@ const OrderDetail = ({ order }: Props) => {
             <AlertDialog.Action>
               <Button
                 color="red"
-                onClick={() => {}}
+                onClick={handleCancel}
                 style={{ cursor: "pointer" }}
+                disabled={isLoading}
               >
-                Huỷ Đơn Hàng
+                {isLoading ? "Đang huỷ..." : "Huỷ Đơn Hàng"}
               </Button>
             </AlertDialog.Action>
           </Flex>
