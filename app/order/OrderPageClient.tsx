@@ -38,7 +38,14 @@ const OrderPageClient = async () => {
   const orders = user?.order || [];
 
   if (orders.length === 0) {
-    return <Text className="text-center mt-4">Bạn chưa có đơn hàng nào</Text>;
+    return (
+      <Flex direction="column">
+        <Text size="5" weight="bold">
+          Đơn Đã Mua
+        </Text>
+        <Text className="text-center mt-4">Bạn chưa có đơn hàng nào</Text>
+      </Flex>
+    );
   }
 
   return (
