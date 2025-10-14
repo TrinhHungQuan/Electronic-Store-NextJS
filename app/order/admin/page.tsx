@@ -5,6 +5,7 @@ import Pagination from "@/app/components/Pagination";
 import PageSizeSelect from "@/app/components/PageSizeSelect";
 import AdminOrderAction from "./AdminOrderAction";
 import { OrderStatus } from "@prisma/client";
+import { Metadata } from "next";
 
 interface Props {
   searchParams: OrderQuery;
@@ -56,6 +57,11 @@ const AdminOrderPage = async ({ searchParams }: Props) => {
       </Flex>
     </Flex>
   );
+};
+
+export const metadata: Metadata = {
+  title: "Quản Lý Đơn Hàng",
+  description: "Quản Lý Đơn Hàng",
 };
 
 export default AdminOrderPage;
