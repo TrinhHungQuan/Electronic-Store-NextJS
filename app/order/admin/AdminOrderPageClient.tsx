@@ -1,30 +1,28 @@
-import authOptions from "@/app/auth/AuthOptions";
+"use client";
+
 import OrderStatusBadge from "@/app/components/OrderStatusBadge";
-import { prisma } from "@/prisma/client";
+import { Order, OrderItem, Product, ProductImage } from "@prisma/client";
 import { Card, Flex, Text } from "@radix-ui/themes";
-import { getServerSession } from "next-auth";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 import { FaImage } from "react-icons/fa";
 
-const AdminOrderPageClient = async () => {
+export interface OrderWithRelations extends Order {
+  orderItems: (OrderItem & {
+    product: Product & {
+      images: ProductImage[];
+    };
+  })[];
+}
+
+interface Props {
+  orders: OrderWithRelations[];
+}
+
+const AdminOrderPageClient = ({ orders }: Props) => {
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("vi-VN").format(price);
   };
-
-  const orders = await prisma.order.findMany({
-    include: {
-      orderItems: {
-        include: {
-          product: {
-            include: { images: true },
-          },
-        },
-      },
-    },
-    orderBy: { createdAt: "desc" },
-  });
 
   if (orders.length === 0) {
     return (
