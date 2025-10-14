@@ -1,7 +1,13 @@
 "use client";
 
 import OrderStatusBadge from "@/app/components/OrderStatusBadge";
-import { Order, OrderItem, Product, ProductImage } from "@prisma/client";
+import {
+  Order,
+  OrderItem,
+  OrderStatus,
+  Product,
+  ProductImage,
+} from "@prisma/client";
 import { Card, Flex, Text } from "@radix-ui/themes";
 import Image from "next/image";
 import Link from "next/link";
@@ -13,6 +19,12 @@ export interface OrderWithRelations extends Order {
       images: ProductImage[];
     };
   })[];
+}
+
+export interface OrderQuery {
+  orderStatus: OrderStatus;
+  pageSize: string;
+  page: string;
 }
 
 interface Props {
@@ -27,19 +39,20 @@ const AdminOrderPageClient = ({ orders }: Props) => {
   if (orders.length === 0) {
     return (
       <Flex direction="column">
-        <Text size="5" weight="bold">
-          Quản Lý Đơn Hàng
+        <Text
+          className="text-center mt-4"
+          size="2"
+          color="gray"
+          weight="medium"
+        >
+          Chưa có đơn hàng.
         </Text>
-        <Text className="text-center mt-4">Chưa có đơn hàng nào được đặt</Text>
       </Flex>
     );
   }
 
   return (
     <Flex direction="column" gap="2">
-      <Text size="5" weight="bold">
-        Quản Lý Đơn Hàng
-      </Text>
       <div className="grid gap-4">
         {orders.map((order) => {
           const totalQuantity = order.orderItems.reduce(
