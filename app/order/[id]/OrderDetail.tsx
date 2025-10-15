@@ -18,14 +18,11 @@ import {
 import Image from "next/image";
 import { useState } from "react";
 import { FaImage } from "react-icons/fa";
-import { GoPackage } from "react-icons/go";
-import { BsCashCoin } from "react-icons/bs";
-import { TbTruckDelivery } from "react-icons/tb";
-import { IoIosCheckmarkCircleOutline } from "react-icons/io";
 import OrderStatusTracker from "./OrderStatusTracker";
 import axios from "axios";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { LuMapPin } from "react-icons/lu";
 
 export interface OrderWithRelations extends Order {
   orderItems: (OrderItem & {
@@ -88,6 +85,26 @@ const OrderDetail = ({ order }: Props) => {
             paymentMethod={order.paymentMethod}
           />
 
+          <Flex direction="column" gap="2">
+            <Text weight="medium" size="2">
+              Địa chỉ giao hàng:
+            </Text>
+            <Flex gap="2" align="center">
+              <LuMapPin size="22" />
+              <Flex direction="column">
+                <Flex gap="2" align="baseline">
+                  <Text>{order.fullname}</Text>
+                  <Text size="1" color="gray">
+                    {order.phone}
+                  </Text>
+                </Flex>
+                <Text size="1" color="gray">
+                  {order.address}
+                </Text>
+              </Flex>
+            </Flex>
+          </Flex>
+
           <Flex gap="4" wrap="wrap" className="mt-2" direction="column">
             {order.orderItems.map((item) => (
               <Flex key={item.id} align="center" gap="4">
@@ -120,7 +137,7 @@ const OrderDetail = ({ order }: Props) => {
           </Flex>
           <Flex justify="between" align="center">
             <Text size="3" weight="medium">
-              Tổng số tiền: {formatPrice(order.total)}đ
+              Tổng số tiền: {formatPrice(order.total)}đ ({order.paymentMethod})
             </Text>
             <Button
               onClick={() => setOpen(true)}

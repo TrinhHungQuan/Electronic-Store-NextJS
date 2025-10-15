@@ -28,6 +28,7 @@ const AdminOrderPage = async ({ searchParams }: Props) => {
   const orders = await prisma.order.findMany({
     where,
     include: {
+      user: true,
       orderItems: {
         include: {
           product: {

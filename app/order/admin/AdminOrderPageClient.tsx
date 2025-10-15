@@ -14,6 +14,9 @@ import Link from "next/link";
 import { FaImage } from "react-icons/fa";
 
 export interface OrderWithRelations extends Order {
+  user: {
+    email: string | null;
+  };
   orderItems: (OrderItem & {
     product: Product & {
       images: ProductImage[];
@@ -61,14 +64,14 @@ const AdminOrderPageClient = ({ orders }: Props) => {
           );
           return (
             <Card key={order.id} className="p-4">
-              <Link href={`order/admin/${order.id}`} className="block">
+              <Link href={`/order/admin/${order.id}`} className="block">
                 <Flex justify="between">
                   <Flex gap="1" direction="column">
                     <Text size="2" color="gray" weight="medium">
                       Đơn Hàng #{order.id}
                     </Text>
                     <Text size="2" color="gray" weight="medium">
-                      Tên Khách Hàng: {order.fullname}
+                      Tên Khách Hàng: {order.fullname} ({order.user?.email})
                     </Text>
                   </Flex>
 
