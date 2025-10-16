@@ -42,35 +42,58 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Cart is empty" }, { status: 400 });
     }
 
+    const cart = user.cart;
+
+    for (const item of cart.items) {
+      if (item.product.stock < item.quantity) {
+        return NextResponse.json(
+          {
+            error: `Sản phẩm "${item.product.name}" chỉ còn ${item.product.stock} trong kho.`,
+          },
+          { status: 400 }
+        );
+      }
+    }
+
     const total = user.cart.items.reduce(
       (sum, item) => sum + item.product.price * item.quantity,
       0
     );
 
-    const order = await prisma.order.create({
-      data: {
-        userId: user.id,
-        fullname,
-        address,
-        phone,
-        paymentMethod,
-        total,
-        status: "PENDING",
-        orderItems: {
-          create: user.cart.items.map((item) => ({
-            productId: item.productId,
-            quantity: item.quantity,
-            price: item.product.price,
-          })),
+    const order = await prisma.$transaction(async (tx) => {
+      const newOrder = await tx.order.create({
+        data: {
+          userId: user.id,
+          fullname,
+          address,
+          phone,
+          paymentMethod,
+          total,
+          status: "PENDING",
+          orderItems: {
+            create: cart.items.map((item) => ({
+              productId: item.productId,
+              quantity: item.quantity,
+              price: item.product.price,
+            })),
+          },
         },
-      },
-      include: {
-        orderItems: true,
-      },
-    });
+        include: {
+          orderItems: true,
+        },
+      });
 
-    await prisma.cartItem.deleteMany({
-      where: { cartId: user.cart.id },
+      for (const item of cart.items) {
+        await tx.product.update({
+          where: { id: item.productId },
+          data: { stock: { decrement: item.quantity } },
+        });
+      }
+
+      await tx.cartItem.deleteMany({
+        where: { cartId: cart.id },
+      });
+      return newOrder;
     });
 
     return NextResponse.json({
