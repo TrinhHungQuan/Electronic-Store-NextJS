@@ -202,6 +202,12 @@ const AuthStatus = memo(() => {
             <>
               <DropdownMenu.Item
                 style={{ cursor: "pointer" }}
+                onClick={() => router.push("/dashboard/admin")}
+              >
+                Tổng Quan Doanh Số (Dashboard)
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                style={{ cursor: "pointer" }}
                 onClick={() => router.push("/products/admin/list")}
               >
                 Quản Lý Sản Phẩm

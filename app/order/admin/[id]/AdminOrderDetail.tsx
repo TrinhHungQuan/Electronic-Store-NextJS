@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Button, Card, Flex, Text } from "@radix-ui/themes";
-import { OrderWithRelations } from "../AdminOrderPageClient";
+import { OrderWithRelations } from "../AdminOrderList";
 import { FaImage } from "react-icons/fa";
 import Image from "next/image";
 import OrderStatusesSelect from "./OrderStatusesSelect";

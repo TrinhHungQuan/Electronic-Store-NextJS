@@ -1,11 +1,12 @@
 import { Flex } from "@radix-ui/themes";
-import AdminOrderPageClient, { OrderQuery } from "./AdminOrderPageClient";
+import { OrderQuery } from "./AdminOrderList";
 import { prisma } from "@/prisma/client";
 import Pagination from "@/app/components/Pagination";
 import PageSizeSelect from "@/app/components/PageSizeSelect";
 import AdminOrderAction from "./AdminOrderAction";
 import { OrderStatus } from "@prisma/client";
 import { Metadata } from "next";
+import AdminOrderList from "./AdminOrderList";
 
 interface Props {
   searchParams: OrderQuery;
@@ -47,7 +48,7 @@ const AdminOrderPage = async ({ searchParams }: Props) => {
   return (
     <Flex direction="column" gap="2">
       <AdminOrderAction />
-      <AdminOrderPageClient orders={orders} />
+      <AdminOrderList orders={orders} />
       <Flex gap="2">
         <Pagination
           pageSize={pageSize}

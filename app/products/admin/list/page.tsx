@@ -1,6 +1,6 @@
 import { prisma } from "@/prisma/client";
 import { Brand, Category } from "@prisma/client";
-import { Flex } from "@radix-ui/themes";
+import { Flex, Text } from "@radix-ui/themes";
 import ProductAction from "./ProductAction";
 import Pagination from "@/app/components/Pagination";
 import ProductTable, { columnNames, ProductQuery } from "./ProductTable";
@@ -50,6 +50,9 @@ const ProductAdminPage = async ({ searchParams }: Props) => {
 
   return (
     <Flex className="flex-col gap-2">
+      <Text size="5" weight="bold">
+        Quản Lý Sản Phẩm
+      </Text>
       <ProductAction />
       <ProductTable searchParams={resolvedSearchParams} products={products} />
       <Flex gap="2">

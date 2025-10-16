@@ -34,7 +34,7 @@ interface Props {
   orders: OrderWithRelations[];
 }
 
-const AdminOrderPageClient = ({ orders }: Props) => {
+const AdminOrderList = ({ orders }: Props) => {
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat("vi-VN").format(price);
   };
@@ -133,4 +133,4 @@ const AdminOrderPageClient = ({ orders }: Props) => {
   );
 };
 
-export default AdminOrderPageClient;
+export default AdminOrderList;
