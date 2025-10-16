@@ -198,9 +198,14 @@ const MainProductDetails = ({ product, category, brand }: Props) => {
                 {product.name}
               </Text>
               {product.stock > 0 ? (
-                <Text size="1" className="font-medium text-green-500">
-                  Còn hàng
-                </Text>
+                <Flex gap="1" align="center">
+                  <Text size="1" className="font-medium text-green-500">
+                    Còn hàng
+                  </Text>
+                  <Text size="1" className="font-medium">
+                    (Kho: {product.stock})
+                  </Text>
+                </Flex>
               ) : (
                 <Text size="1" className="font-medium text-red-500">
                   Hết Hàng

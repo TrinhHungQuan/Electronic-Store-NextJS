@@ -45,7 +45,15 @@ const CartPageClient = () => {
     productId: number,
     newQuantity: number
   ) => {
+    const product = items.find((item) => item.productId === productId)?.product;
+
+    if (!product) return;
+
     if (newQuantity < 1) return;
+
+    if (newQuantity > product.stock) {
+      setError(`Số lượng tối đa cho ${product.name} là ${product.stock}.`);
+    }
 
     try {
       await axios.put("/api/cart/update", { productId, quantity: newQuantity });
@@ -59,6 +67,7 @@ const CartPageClient = () => {
       );
 
       refreshCart();
+      setError(null);
     } catch (error) {
       console.error("Failed to update quantity:", error);
       setError("Cập nhật số lượng thất bại.");
@@ -172,6 +181,7 @@ const CartPageClient = () => {
                     onClick={() =>
                       handleQuantityChange(item.productId, item.quantity + 1)
                     }
+                    disabled={item.quantity >= item.product.stock}
                     style={{ cursor: "pointer" }}
                   >
                     +
